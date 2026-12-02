@@ -74,8 +74,13 @@
     <string name="settings_system">Система</string>
     <string name="settings_tv_settings">Настройки телевизора</string>
     <string name="settings_weather">Погода</string>
-    <string name="settings_weather_place">Выберите место на компьютере: quietv weather on Berlin</string>
-    <string name="settings_weather_privacy">quietv запрашивает погоду у Open-Meteo не чаще раза в час. Open-Meteo видит IP-адрес телевизора и место.</string>
+    <string name="settings_weather_place">Выберите место, чтобы видеть погоду рядом с датой.</string>
+    <string name="settings_weather_privacy">quietv запрашивает у Open-Meteo места при поиске и погоду не чаще раза в час. Open-Meteo видит IP-адрес телевизора и место.</string>
+    <string name="settings_weather_show">Показывать погоду для %1$s</string>
+    <string name="weather_place_hint">Найти город</string>
+    <string name="weather_searching">Поиск…</string>
+    <string name="weather_no_place">Место не найдено</string>
+    <string name="weather_unreachable">Open-Meteo недоступен. Проверьте сеть.</string>
     <string name="settings_about">О программе</string>
     <string name="settings_version">quietv %1$s</string>
     <string name="search">Поиск</string>

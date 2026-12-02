@@ -84,8 +84,8 @@ quietv weather status
 ```
 
 `quietv weather on` looks the town up with Open-Meteo's geocoding from your computer, rounds the
-position to two decimals (about 1 km) and writes it into the config. On the TV, Settings, System turns
-the weather on and off once a place is set.
+position to two decimals (about 1 km) and writes it into the config. On the TV, Settings, System,
+Weather does the same: type a town, pick it from the list, and turn the weather on or off there.
 
 The launcher asks `api.open-meteo.com` for the current temperature and sky only when Home opens, and at
 most once an hour, even when a request fails. It shows nothing if the last answer is older than three

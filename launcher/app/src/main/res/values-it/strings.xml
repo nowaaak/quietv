@@ -74,8 +74,13 @@
     <string name="settings_system">Sistema</string>
     <string name="settings_tv_settings">Impostazioni TV</string>
     <string name="settings_weather">Meteo</string>
-    <string name="settings_weather_place">Scegli un luogo da un computer: quietv weather on Berlin</string>
-    <string name="settings_weather_privacy">quietv chiede il meteo a Open-Meteo al massimo una volta all\'ora. Open-Meteo vede l\'indirizzo IP del televisore e il luogo.</string>
+    <string name="settings_weather_place">Scegli un luogo per vedere il meteo accanto alla data.</string>
+    <string name="settings_weather_privacy">quietv chiede i luoghi a Open-Meteo durante la ricerca e il meteo al massimo una volta all\'ora. Open-Meteo vede l\'indirizzo IP del televisore e il luogo.</string>
+    <string name="settings_weather_show">Mostra il meteo per %1$s</string>
+    <string name="weather_place_hint">Cerca una città</string>
+    <string name="weather_searching">Ricerca…</string>
+    <string name="weather_no_place">Nessun luogo trovato</string>
+    <string name="weather_unreachable">Open-Meteo non è raggiungibile. Controlla la rete.</string>
     <string name="settings_about">Informazioni</string>
     <string name="settings_version">quietv %1$s</string>
     <string name="search">Cerca</string>

@@ -42,6 +42,7 @@ class PickerSheet(activity: Activity, private val palette: Palette, title: Strin
         root.findViewById<TextView>(R.id.hint).apply {
             text = hint
             setTextColor(palette.textMuted)
+            maxWidth = (HINT_MAX_WIDTH_DP * density).toInt()
         }
     }
 
@@ -63,5 +64,6 @@ class PickerSheet(activity: Activity, private val palette: Palette, title: Strin
         const val PANEL_RADIUS_DP = 22f
         const val START_SCALE = 0.96f
         const val DURATION_MS = 200L
+        const val HINT_MAX_WIDTH_DP = 520f
     }
 }
