@@ -3,6 +3,7 @@ package io.github.nowaaak.quietv.wallpaper
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ColorSpace
 import java.io.File
 import java.security.MessageDigest
 import kotlin.math.ceil
@@ -65,6 +66,7 @@ class WallpaperStore(context: Context) {
             val factor = maxOf(width.toFloat() / sampledWidth, height.toFloat() / (bounds.outHeight / sample))
             val options = BitmapFactory.Options().apply {
                 inSampleSize = sample
+                inPreferredColorSpace = ColorSpace.get(ColorSpace.Named.SRGB)
                 if (factor < 1f) {
                     inScaled = true
                     inDensity = sampledWidth

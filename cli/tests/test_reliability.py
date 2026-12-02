@@ -45,9 +45,11 @@ def test_dynamic_protection_finds_hardware_inputs_keyboard_and_home(fake_tv):
 def test_core_packages_and_prefixes_are_protected():
     for package in (
         "com.android.sdksandbox",
+        "com.google.android.sdksandbox",
         "com.android.location.fused",
         "com.google.android.permissioncontroller",
         "com.cvte.tv.launcher.space",
+        "com.xgimi.home",
         "com.android.providers.tv",
         "com.android.providers.settings",
         "com.google.android.overlay.modules.ext.services",

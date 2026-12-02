@@ -34,6 +34,7 @@ import io.github.nowaaak.quietv.config.CompanionMode
 import io.github.nowaaak.quietv.config.ConfigStore
 import io.github.nowaaak.quietv.config.LauncherConfig
 import io.github.nowaaak.quietv.config.StartupConfig
+import io.github.nowaaak.quietv.firetv.HomeRedirectService
 import io.github.nowaaak.quietv.firetv.Platform
 import io.github.nowaaak.quietv.firetv.RedirectRebind
 import io.github.nowaaak.quietv.home.AppCatalog
@@ -228,6 +229,7 @@ class MainActivity : Activity(), TileAdapter.Listener {
 
     override fun onResume() {
         super.onResume()
+        HomeRedirectService.homeResumedAt = SystemClock.uptimeMillis()
         val fresh = store.load()
         if (fresh.theme != config.theme || fresh.colors != config.colors ||
             fresh.tileRadius != config.tileRadius || fresh.columns != config.columns

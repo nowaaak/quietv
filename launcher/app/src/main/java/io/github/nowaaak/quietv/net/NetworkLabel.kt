@@ -16,7 +16,7 @@ data class NetworkStatus(
 object NetworkLabel {
 
     fun read(context: Context): NetworkStatus {
-        val cm = context.getSystemService(ConnectivityManager::class.java)
+        val cm = context.applicationContext.getSystemService(ConnectivityManager::class.java)
         val caps = cm?.activeNetwork?.let { cm.getNetworkCapabilities(it) }
             ?: return NetworkStatus(context.getString(R.string.offline), false)
         if (caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
