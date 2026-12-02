@@ -5,6 +5,8 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-02
+
 ### Changed
 
 - Settings, System, Weather opens a town search on the TV, so the weather no longer needs a computer.
