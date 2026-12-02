@@ -36,6 +36,7 @@ On Fire TV: Settings → My Fire TV → Developer options → **ADB debugging**.
 
 ```bash
 uv tool install "git+https://github.com/nowaaak/quietv#subdirectory=cli"   # or: pipx install ...
+quietv scan                                                               # finds TVs with ADB on your network
 export QUIETV_HOST=192.168.1.50                                           # PowerShell: $env:QUIETV_HOST="..."
 
 quietv probe                                  # model, Android version, current home

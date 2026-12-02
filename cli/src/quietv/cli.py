@@ -18,6 +18,7 @@ from quietv import (
     privacy,
     release,
     report,
+    scan,
     state,
     themes,
     wallpaper,
@@ -459,6 +460,18 @@ def cmd_dns(args) -> None:
             print(f"Private DNS back to the TV's default. Before: {previous.describe()}.")
 
 
+def cmd_scan(args) -> None:
+    network = scan.parse_network(args.subnet) if args.subnet else scan.local_network()
+    print(f"Looking for TVs with ADB on port {args.port} in {network}")
+    found = scan.scan(network, args.port)
+    if not found:
+        print("No TV found. Check that ADB debugging is on and the TV is awake, or pass --subnet.")
+        return
+    width = max(len(f.host) for f in found)
+    for item in found:
+        print(f"  {item.host.ljust(width)}  {item.describe()}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="quietv",
@@ -563,6 +576,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("target", nargs="?", help=f"for set: {', '.join(dns.PRESETS)} or a DNS-over-TLS host name")
     p.set_defaults(func=cmd_dns)
 
+    p = sub.add_parser("scan", help="find TVs with ADB on the local network")
+    p.add_argument("--subnet", help="network to search, for example 192.168.1.0/24 (default: this computer's /24)")
+    p.set_defaults(func=cmd_scan)
+
     p = sub.add_parser("screensaver", help="use the quietv clock as screensaver")
     p.add_argument("action", choices=("on", "off", "status"))
     p.set_defaults(func=cmd_screensaver)
@@ -605,6 +622,7 @@ def main(argv: list[str] | None = None) -> int:
         config.ConfigError,
         pair.PairError,
         dns.DnsError,
+        scan.ScanError,
         ValueError,
         OSError,
     ) as e:

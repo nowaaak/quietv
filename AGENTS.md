@@ -12,7 +12,8 @@ user's preferences. Never guess which apps they use.
 ### Connect
 
 1. Install the CLI from this checkout: `uv tool install ./cli` (or `pipx install ./cli`).
-2. Ask for the TV's IP address if you cannot find it. Set `QUIETV_HOST`.
+2. Run `quietv scan` to find TVs with ADB on the network. If it lists more than one, ask the user which
+   one to set up. If it finds none, ask for the IP address. Set `QUIETV_HOST`.
 3. Run `quietv probe`. Tell the user to accept "Allow USB debugging?" on the TV when it appears.
    If the connection is refused, ADB debugging is off or the TV is asleep. Explain how to turn it on
    (README, Quick start) and wait.
