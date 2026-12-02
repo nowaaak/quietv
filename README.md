@@ -56,6 +56,9 @@ After a firmware update, `quietv check` finds packages the update switched back 
 `quietv check --fix` disables them again. quietv never disables packages a TV needs to work, such as
 TV settings, the keyboard in use or the services behind the HDMI inputs, even if a device list says so.
 
+`quietv dns set adguard` blocks ads and trackers in the apps you keep, through an encrypted DNS resolver.
+See [docs/privacy.md](docs/privacy.md#block-ads-and-trackers-with-dns).
+
 ### With an AI coding agent
 
 Clone this repo and ask Claude Code, Codex, Gemini CLI or a similar agent to set up your TV.

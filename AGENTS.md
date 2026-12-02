@@ -33,6 +33,8 @@ Run `quietv backup` before changing anything and tell the user where the backup 
 4. Apply with `quietv debloat`. Use `--exclude` for categories the user wants to keep. For a new list,
    write the TOML file first and use it.
 5. Never uninstall packages. Never disable anything the device list marks as `keep`.
+6. Offer DNS ad blocking (`quietv dns set adguard` or `dns4eu`) and explain the cost first: some streaming
+   apps stall on live streams. Set it only if the user agrees, and never if they run Pi-hole or AdGuard Home.
 
 ### Launcher
 

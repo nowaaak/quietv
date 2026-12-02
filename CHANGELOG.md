@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Added
+
+- `quietv dns set adguard|dns4eu|<host>` blocks ads and trackers in every app through Private DNS
+  (DNS-over-TLS). quietv waits until the TV confirms the resolver and restores the old setting if it does
+  not. `quietv dns status` and `quietv dns reset` show and undo it.
+
 ## [0.12.0] - 2026-12-02
 
 ### Changed
