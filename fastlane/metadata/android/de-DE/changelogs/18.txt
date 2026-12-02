@@ -1,0 +1,1 @@
+Tasten der Fernbedienung öffnen jede App, die Suche, die Einstellungen oder ein Schnellmenü. Optional das Wetter neben dem Datum. Die Kachelreihenfolge steht in der Config.
