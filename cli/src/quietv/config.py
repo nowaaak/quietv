@@ -231,6 +231,25 @@ def parse_broadcast(output: str) -> tuple[int, str]:
     return int(match.group(1)), match.group(2) or ""
 
 
+GLOBAL_KEY_RE = re.compile(r"^\s*KEYCODE_([A-Z0-9_]+)=([^,\s]+)", re.M)
+COLOUR_KEYCODES = {"red": "prog_red", "green": "prog_green", "yellow": "prog_yellow", "blue": "prog_blue"}
+
+
+def global_keys(tv: Shell) -> dict[str, str]:
+    out = tv.shell("dumpsys window policy")
+    return {m.group(1).lower(): m.group(2) for m in GLOBAL_KEY_RE.finditer(out)}
+
+
+def unreachable_shortcuts(config: dict, keys: dict[str, str]) -> list[str]:
+    shortcuts = config.get("shortcuts") or {}
+    warnings = []
+    for key in sorted(shortcuts):
+        receiver = keys.get(COLOUR_KEYCODES.get(key, key))
+        if receiver:
+            warnings.append(f"shortcuts.{key}: this TV hands the key to {receiver}, so quietv never sees it")
+    return warnings
+
+
 def push(tv: Shell, config: dict) -> None:
     problems = validate(config)
     if problems:

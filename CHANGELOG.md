@@ -7,9 +7,9 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ### Added
 
-- Any remote key can open an app or a quietv action, not only the number and colour keys. Map the
-  Settings key to `quietv:quick` for a small panel with Wi-Fi, Bluetooth, picture, sound and the TV
-  settings.
+- Any remote key can open an app or a quietv action, not only the number and colour keys. `quietv:quick`
+  opens a small panel with Wi-Fi, Bluetooth, picture, sound and the TV settings. `quietv config push`
+  warns about keys the TV keeps for itself, such as Settings and Input on many sets.
 
 ## [0.12.0] - 2026-12-02
 

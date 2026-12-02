@@ -363,9 +363,12 @@ def cmd_config(args) -> None:
         return
     with connect(args) as tv:
         if args.action == "push":
-            config.push(tv, json.loads(Path(args.file).read_text(encoding="utf-8")))
+            pushed = json.loads(Path(args.file).read_text(encoding="utf-8"))
+            config.push(tv, pushed)
             install.start_launcher(tv)
             print("Config applied.")
+            for warning in config.unreachable_shortcuts(pushed, config.global_keys(tv)):
+                print(f"  warning: {warning}")
         else:
             text = json.dumps(config.pull(tv), indent=2) + "\n"
             if args.file:

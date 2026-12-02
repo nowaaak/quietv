@@ -127,3 +127,25 @@ def test_pull_without_launcher_fails(fake_tv):
 def test_named_keys_and_actions_are_valid_shortcuts():
     shortcuts = {"settings": "quietv:quick", "tv_input": "quietv:inputs", "f1": "com.a.b"}
     assert config.validate({**EXAMPLE, "shortcuts": shortcuts}) == []
+
+
+POLICY = """    mGlobalKeyManager={
+      KEYCODE_SETTINGS=com.mediatek.tv.service/com.mediatek.hotkey.dispatcher.GlobalKeyReceiver,dispatchWhenNonInteractive=false
+      KEYCODE_TV_INPUT=com.mediatek.wwtv.tvcenter/com.mediatek.wwtv.tvcenter.util.BootBroadcastReceiver,dispatchWhenNonInteractive=false
+      KEYCODE_PROG_RED=com.example.tv/.RedKey,dispatchWhenNonInteractive=false
+    }
+"""
+
+
+def test_global_keys_are_read_from_the_window_policy(fake_tv):
+    keys = config.global_keys(fake_tv({"dumpsys window policy": POLICY}))
+    assert keys["settings"] == "com.mediatek.tv.service/com.mediatek.hotkey.dispatcher.GlobalKeyReceiver"
+    assert set(keys) == {"settings", "tv_input", "prog_red"}
+
+
+def test_shortcuts_on_global_keys_are_named():
+    keys = {"settings": "com.a/.B", "prog_red": "com.c/.D"}
+    shortcuts = {"settings": "quietv:quick", "red": "com.a.b", "green": "com.a.b", "guide": "com.a.b"}
+    warnings = config.unreachable_shortcuts({"shortcuts": shortcuts}, keys)
+    assert [w.split(":")[0] for w in warnings] == ["shortcuts.red", "shortcuts.settings"]
+    assert config.unreachable_shortcuts({}, keys) == []
