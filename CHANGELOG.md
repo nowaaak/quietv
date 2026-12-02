@@ -7,6 +7,12 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ### Added
 
+- The tile order is part of the config (`order`). `quietv config pull` saves it and `config push` brings
+  it back, so a reinstall keeps your order. A config file without `order` leaves the tiles where they are.
+  Push a config with `order` only to quietv 0.13 or newer, older versions reject the key.
+- `quietv dns set adguard|dns4eu|<host>` blocks ads and trackers in every app through Private DNS
+  (DNS-over-TLS). quietv waits until the TV confirms the resolver and restores the old setting if it does
+  not. `quietv dns status` and `quietv dns reset` show and undo it.
 - `quietv scan` finds TVs with ADB on the local network and names the ones that already trust quietv.
   It never asks a TV for permission, so no prompt appears on TVs you do not mean to set up.
 

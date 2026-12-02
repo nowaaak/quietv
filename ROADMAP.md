@@ -71,8 +71,8 @@ anything here.
 
 ## 0.13: Setup tools
 
-- [ ] Tile order in the config, so a reinstall keeps it
-- [ ] `quietv dns`: set Private DNS to a blocking resolver, and a guide for Pi-hole and AdGuard Home
+- [x] Tile order in the config, so a reinstall keeps it
+- [x] `quietv dns`: set Private DNS to a blocking resolver, and a guide for Pi-hole and AdGuard Home
 - [x] `quietv scan`: find TVs with ADB on the local network
 - [ ] `quietv suggest`: a draft device list for an unknown TV, from how often other lists, cleanyourtv's
   included, disable or keep each package

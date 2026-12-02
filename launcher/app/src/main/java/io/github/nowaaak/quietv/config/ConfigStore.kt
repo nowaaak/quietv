@@ -10,17 +10,23 @@ class ConfigStore(context: Context) {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun load(): LauncherConfig {
-        val raw = prefs.getString(KEY_CONFIG, null) ?: return LauncherConfig()
-        return try {
-            LauncherConfig.parse(raw)
-        } catch (e: InvalidConfigException) {
-            Log.w(TAG, "stored config is invalid, using defaults: ${e.message}")
+        val raw = prefs.getString(KEY_CONFIG, null)
+        val config = if (raw == null) {
             LauncherConfig()
+        } else {
+            try {
+                LauncherConfig.parse(raw)
+            } catch (e: InvalidConfigException) {
+                Log.w(TAG, "stored config is invalid, using defaults: ${e.message}")
+                LauncherConfig()
+            }
         }
+        val legacyOrder = prefs.getString(KEY_LEGACY_ORDER, "").orEmpty().split(',').filter { it.isNotEmpty() }
+        return if (config.order.isEmpty() && legacyOrder.isNotEmpty()) config.copy(order = legacyOrder) else config
     }
 
     fun save(config: LauncherConfig) {
-        prefs.edit().putString(KEY_CONFIG, config.toJson()).apply()
+        prefs.edit().putString(KEY_CONFIG, config.toJson()).remove(KEY_LEGACY_ORDER).apply()
     }
 
     fun update(change: (LauncherConfig) -> LauncherConfig) {
@@ -28,9 +34,9 @@ class ConfigStore(context: Context) {
     }
 
     var tileOrder: List<String>
-        get() = prefs.getString(KEY_ORDER, "").orEmpty().split(',').filter { it.isNotEmpty() }
+        get() = load().order
         set(value) {
-            prefs.edit().putString(KEY_ORDER, value.joinToString(",")).apply()
+            update { it.copy(order = value) }
         }
 
     var lastInput: String
@@ -63,7 +69,7 @@ class ConfigStore(context: Context) {
         const val TAG = "ConfigStore"
         const val PREFS = "quietv"
         const val KEY_CONFIG = "config"
-        const val KEY_ORDER = "order"
+        const val KEY_LEGACY_ORDER = "order"
         const val KEY_LAST_INPUT = "lastInput"
         const val KEY_STARTUP_BOOT = "startupBoot"
         const val KEY_REDIRECT_WANTED = "redirectWanted"
