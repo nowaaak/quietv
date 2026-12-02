@@ -1,0 +1,1 @@
+Safer debloat on Google TV, TCL, Xiaomi and XGIMI sets. The Home redirect catches Google TV opening its home again. Photo wallpapers are decoded in sRGB.

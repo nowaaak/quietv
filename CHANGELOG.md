@@ -5,6 +5,24 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-02
+
+### Changed
+
+- Debloat refuses `com.google.android.sdksandbox`, which Android needs to boot on Google builds, and
+  `com.xgimi.home`, without which an XGIMI projector hung at every cold boot.
+- Device lists: the TCL G08 and G09 keep `com.mediatek.backgrounddetection` for deep standby, the Xiaomi
+  Mi TV 4A keeps `com.google.android.tvlauncher` for the channel keys in Live TV, and the TCL G10 notes
+  warn about a boot loop on Android 14 without launcherx.
+- Docs: Fire TV sticks with Vega OS cannot run quietv.
+
+### Fixed
+
+- Home redirect: when Google TV's home starts itself again right after the redirect, quietv looks again
+  up to twice and comes back to the front.
+- Wallpapers are decoded in sRGB. Photos with another colour profile made every frame slower in
+  cleanyourtv's launcher.
+
 ## [0.11.0] - 2026-11-16
 
 ### Removed

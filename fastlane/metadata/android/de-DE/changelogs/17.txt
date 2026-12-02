@@ -1,0 +1,1 @@
+Sichereres Debloat auf Google TV, TCL, Xiaomi und XGIMI. Die Home-Umleitung fängt es ab, wenn Google TV seine Startseite erneut öffnet. Fotohintergründe werden in sRGB geladen.
