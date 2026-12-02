@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Added
+
+- The tile order is part of the config (`order`). `quietv config pull` saves it and `config push` brings
+  it back, so a reinstall keeps your order. A config file without `order` leaves the tiles where they are.
+  Push a config with `order` only to quietv 0.13 or newer, older versions reject the key.
+
 ## [0.12.0] - 2026-12-02
 
 ### Changed
