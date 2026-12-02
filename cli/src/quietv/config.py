@@ -33,6 +33,7 @@ TOP_KEYS = {
     "shortcuts",
     "startup",
     "companion",
+    "order",
 }
 REDIRECT_KEYS = {"enabled", "stockHomePackage", "classHint", "showStockHomeTile"}
 LEGACY_REDIRECT_KEYS = {
@@ -65,7 +66,7 @@ def validate(config: Any) -> list[str]:
     problems = [f"unknown key {k!r}" for k in sorted(set(config) - TOP_KEYS)]
     if config.get("version", 1) != 1:
         problems.append("version must be 1")
-    for key in ("favorites", "hidden", "extraApps"):
+    for key in ("favorites", "hidden", "extraApps", "order"):
         value = config.get(key, [])
         if not isinstance(value, list) or not all(isinstance(p, str) and is_package(p) for p in value):
             problems.append(f"{key} must be a list of package names")
