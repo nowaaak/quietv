@@ -286,9 +286,9 @@ class SettingsActivity : Activity() {
     private fun remote(config: LauncherConfig) {
         val catalog = AppCatalog(this)
         if (config.shortcuts.isEmpty()) hint(getString(R.string.settings_shortcut_hint))
-        for (key in LauncherConfig.SHORTCUT_KEYS.filter { it in config.shortcuts }) {
-            val pkg = config.shortcuts.getValue(key)
-            val title = getString(R.string.settings_shortcut, Shortcuts.label(this, key), catalog.label(pkg))
+        for (key in Shortcuts.order(config.shortcuts.keys)) {
+            val target = Shortcuts.targetLabel(this, config.shortcuts.getValue(key), catalog::label)
+            val title = getString(R.string.settings_shortcut, Shortcuts.label(this, key), target)
             row(title, getString(R.string.settings_remove)) {
                 store.update { it.copy(shortcuts = it.shortcuts - key) }
             }

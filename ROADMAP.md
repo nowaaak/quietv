@@ -71,9 +71,9 @@ anything here.
 
 ## 0.13: Setup tools
 
-- [ ] Tile order in the config, so a reinstall keeps it
-- [ ] `quietv dns`: set Private DNS to a blocking resolver, and a guide for Pi-hole and AdGuard Home
-- [ ] `quietv scan`: find TVs with ADB on the local network
+- [x] Tile order in the config, so a reinstall keeps it
+- [x] `quietv dns`: set Private DNS to a blocking resolver, and a guide for Pi-hole and AdGuard Home
+- [x] `quietv scan`: find TVs with ADB on the local network
 - [ ] `quietv suggest`: a draft device list for an unknown TV, from how often other lists, cleanyourtv's
   included, disable or keep each package
 - [ ] Close network ADB after setup and check that it is closed
@@ -81,7 +81,7 @@ anything here.
 
 ## 0.14: Remote and tiles
 
-- [ ] Any remote key opens an app or an action, the Settings key opens a small quick panel
+- [x] Any remote key opens an app or an action, and a small quick settings panel
 - [x] Weather next to the clock, off by default, the only network traffic of the launcher itself
 - [ ] Your own banner per app
 - [ ] Background slideshow from your own pictures, changed when Home opens

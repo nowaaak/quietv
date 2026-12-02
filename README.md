@@ -36,6 +36,7 @@ On Fire TV: Settings → My Fire TV → Developer options → **ADB debugging**.
 
 ```bash
 uv tool install "git+https://github.com/nowaaak/quietv#subdirectory=cli"   # or: pipx install ...
+quietv scan                                                               # finds TVs with ADB on your network
 export QUIETV_HOST=192.168.1.50                                           # PowerShell: $env:QUIETV_HOST="..."
 
 quietv probe                                  # model, Android version, current home
@@ -56,6 +57,9 @@ After a firmware update, `quietv check` finds packages the update switched back 
 `quietv check --fix` disables them again. quietv never disables packages a TV needs to work, such as
 TV settings, the keyboard in use or the services behind the HDMI inputs, even if a device list says so.
 
+`quietv dns set adguard` blocks ads and trackers in the apps you keep, through an encrypted DNS resolver.
+See [docs/privacy.md](docs/privacy.md#block-ads-and-trackers-with-dns).
+
 ### With an AI coding agent
 
 Clone this repo and ask Claude Code, Codex, Gemini CLI or a similar agent to set up your TV.
@@ -74,7 +78,7 @@ No computer? See [docs/phone-install.md](docs/phone-install.md).
 - One focus ring that springs from tile to tile. The focused favourite's name stands above the row.
 - Hold OK on a tile to move it, hide it or open its app info.
 - Inputs menu with HDMI ports, AV and Live TV through the TV input framework. It remembers the last one.
-- Search your apps with the remote. Number and colour keys open your favourite apps.
+- Search your apps with the remote. Colour, number and other remote keys can open a favourite app or a quick settings panel.
 - A clock screensaver that moves a little every minute: `quietv screensaver on`.
 - The weather next to the date, off by default: `quietv weather on Berlin`.
 - Three themes (Graphite, Sand, Glass), your own colours, tile corners and an optional wallpaper that

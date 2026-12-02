@@ -9,8 +9,8 @@ quietv config check my-tv.json    # validate without touching the TV
 quietv config push my-tv.json     # apply and bring the launcher to the front
 ```
 
-`push` replaces the whole config. Keys you leave out fall back to their defaults. Tile order is stored
-separately and survives a push. Reset it in Settings, Apps.
+`push` replaces the whole config. Keys you leave out fall back to their defaults, except `order`: a
+file without it keeps the tiles where they are. Reset the order in Settings, Apps.
 
 ## Example
 
@@ -50,17 +50,18 @@ More in [examples/](examples/).
 | `homeRedirect.stockHomePackage` | `""` | The home app to redirect. Empty means `com.amazon.tv.launcher` on Fire OS and nothing elsewhere. `quietv install` fills it in on Google TV. |
 | `homeRedirect.classHint` | `"HomeActivity"` | Part of the stock home activity's class name. Other activities of the same app, such as its settings, are left alone. |
 | `homeRedirect.showStockHomeTile` | `false` | Add a tile that opens the stock home once. |
-
-Configs from quietv 0.2 and older call `homeRedirect` `fireTv`, with the keys `redirectHome`,
-`stockHomePackage`, `stockHomeClassHint` and `showStockHomeTile`. They still work. `quietv config pull`
-writes the new name.
-| `shortcuts` | `{}` | Keys that open an app on the home screen: `"0"` to `"9"`, `"red"`, `"green"`, `"yellow"`, `"blue"`, each mapped to a package name. Set them on the TV too: hold OK on a tile, Assign to key. |
+| `shortcuts` | `{}` | Keys that open something on the home screen. A key is `"0"` to `"9"`, `"red"`, `"green"`, `"yellow"`, `"blue"` or the Android key name in lower case without `KEYCODE_`, such as `"guide"`, `"info"` or `"captions"`. Navigation, volume, power, Back, Home, Menu and Search keep their usual job. Many TVs hand some keys, often Settings and Input, and on Fire TV the number keys, to a system app before any app sees them. `quietv config push` names shortcuts on such keys. Each key maps to a package name or to an action: `quietv:inputs`, `quietv:search`, `quietv:settings` (the quietv settings) or `quietv:quick` (a small panel with Wi-Fi, Bluetooth, picture, sound and the TV settings). Assign apps on the TV too: hold OK on a tile, Assign to key, then press any key. |
 | `startup.app` | `""` | App to open once after the TV restarts. |
 | `startup.input` | `""` | TV input to open once after a restart instead: `"last"` for the input you used last, or an input id from `quietv report`. Use `app` or `input`, not both. |
 | `companion.mode` | `"off"` | `"send"`, `"receive"` or `"off"`. See below. |
 | `companion.host` | `""` | Address of the receiving device, for `"send"`. |
 | `companion.port` | `47201` | TCP port, 1024 to 65535. |
 | `companion.token` | `""` | Shared secret, at least 16 letters, digits, `-` or `_`. Required unless the mode is `"off"`. |
+| `order` | `[]` | Every tile in the order you moved them to, favourites first. The first `columns` entries form the favourites row. `quietv config pull` writes it, so a reinstall keeps your order. Apps not listed follow `favorites`, then sort by name. |
+
+Configs from quietv 0.2 and older call `homeRedirect` `fireTv`, with the keys `redirectHome`,
+`stockHomePackage`, `stockHomeClassHint` and `showStockHomeTile`. They still work. `quietv config pull`
+writes the new name.
 | `weather.enabled` | `false` | Show the weather next to the date. Needs `latitude` and `longitude`. See [Weather](#weather). |
 | `weather.place` | `""` | Name shown in the settings, at most 60 characters. |
 | `weather.latitude` | none | -90 to 90. Set it with `quietv weather on <town>`. |

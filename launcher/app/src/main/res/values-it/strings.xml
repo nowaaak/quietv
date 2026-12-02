@@ -82,7 +82,10 @@
     <string name="search_hint">Cerca app</string>
     <string name="no_results">Nessuna app trovata</string>
     <string name="tile_shortcut">Assegna a un tasto</string>
-    <string name="shortcut_prompt">Premi da 0 a 9 o un tasto colorato per %1$s</string>
+    <string name="shortcut_prompt">Premi un tasto del telecomando per %1$s</string>
+    <string name="quick_settings">Impostazioni rapide</string>
+    <string name="quick_picture">Immagine</string>
+    <string name="quick_sound">Audio</string>
     <string name="shortcut_set">%1$s ora apre %2$s</string>
     <string name="shortcut_cancelled">Nessun tasto assegnato</string>
     <string name="key_red">Rosso</string>

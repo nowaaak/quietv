@@ -43,11 +43,42 @@ class LauncherConfigTest {
                 showStockHomeTile = true,
             ),
             companion = CompanionConfig(CompanionMode.SEND, "192.168.1.20", 47202, "abcdefghijklmnop"),
-            shortcuts = mapOf("1" to "com.netflix.ninja", "red" to "com.google.android.youtube.tv"),
+            shortcuts = mapOf(
+                "1" to "com.netflix.ninja",
+                "red" to "com.google.android.youtube.tv",
+                "settings" to LauncherConfig.ACTION_QUICK,
+            ),
             startup = StartupConfig(input = StartupConfig.LAST_INPUT),
+            order = listOf("com.google.android.youtube.tv", "com.netflix.ninja", "com.amazon.cloud9"),
             weather = WeatherConfig(true, "Berlin", 52.52, 13.41, WeatherConfig.FAHRENHEIT),
         )
         assertEquals(config, LauncherConfig.parse(config.toJson()))
+    }
+
+    @Test
+    fun pushedConfigWithoutOrderKeepsTheTilesWhereTheyAre() {
+        val current = listOf("tv.twitch.android.app", "com.netflix.ninja")
+        val config = LauncherConfig.parsePushed("""{"columns": 6}""", current)
+        assertEquals(current, config.order)
+        assertEquals(6, config.columns)
+    }
+
+    @Test
+    fun pushedOrderReplacesTheCurrentOne() {
+        val current = listOf("tv.twitch.android.app", "com.netflix.ninja")
+        assertEquals(
+            listOf("com.netflix.ninja"),
+            LauncherConfig.parsePushed("""{"order": ["com.netflix.ninja"]}""", current).order,
+        )
+        assertEquals(emptyList<String>(), LauncherConfig.parsePushed("""{"order": []}""", current).order)
+    }
+
+    @Test
+    fun orderMustHoldPackageNames() {
+        val error = assertThrows(InvalidConfigException::class.java) {
+            LauncherConfig.parse("""{"order": ["x; reboot"]}""")
+        }
+        assertTrue(error.message!!.contains("order"))
     }
 
     @Test
@@ -141,18 +172,29 @@ class LauncherConfigTest {
     fun shortcutsAndStartupAreChecked() {
         val error = assertThrows(InvalidConfigException::class.java) {
             LauncherConfig.parse(
-                """{"shortcuts": {"f1": "com.a.b", "2": "nope"},
+                """{"shortcuts": {"dpad_up": "com.a.b", "2": "nope", "3": "quietv:reboot"},
                    "startup": {"app": "com.a.b", "input": "last", "boot": 1}}""",
             )
         }
         val message = error.message.orEmpty()
-        listOf("'f1' is not a number or colour key", "shortcuts.2", "either app or input", "startup.boot").forEach {
+        listOf("'dpad_up' is not a key", "shortcuts.2", "shortcuts.3", "either app or input", "startup.boot").forEach {
             assertTrue("missing '$it' in: $message", message.contains(it))
         }
         val ok = LauncherConfig.parse(
             """{"startup": {"input": "com.mediatek.tvinput/.hdmi.HDMIInputService/HW5"}}""",
         )
         assertEquals("com.mediatek.tvinput/.hdmi.HDMIInputService/HW5", ok.startup.input)
+    }
+
+    @Test
+    fun namedKeysAndActionsCanBeShortcuts() {
+        val config = LauncherConfig.parse(
+            """{"shortcuts": {"settings": "quietv:quick", "tv_input": "quietv:inputs", "f1": "com.a.b"}}""",
+        )
+        assertEquals(
+            mapOf("settings" to "quietv:quick", "tv_input" to "quietv:inputs", "f1" to "com.a.b"),
+            config.shortcuts,
+        )
     }
 
     @Test

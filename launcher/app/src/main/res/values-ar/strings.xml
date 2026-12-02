@@ -82,7 +82,10 @@
     <string name="search_hint">البحث في التطبيقات</string>
     <string name="no_results">لم يتم العثور على تطبيقات</string>
     <string name="tile_shortcut">تعيين لزر</string>
-    <string name="shortcut_prompt">اضغط من 0 إلى 9 أو زراً ملوناً لـ %1$s</string>
+    <string name="shortcut_prompt">اضغط على زر في جهاز التحكم لـ %1$s</string>
+    <string name="quick_settings">الإعدادات السريعة</string>
+    <string name="quick_picture">الصورة</string>
+    <string name="quick_sound">الصوت</string>
     <string name="shortcut_set">%1$s يفتح الآن %2$s</string>
     <string name="shortcut_cancelled">لم يتم تعيين أي زر</string>
     <string name="key_red">الأحمر</string>

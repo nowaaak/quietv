@@ -82,7 +82,10 @@
     <string name="search_hint">Uygulama ara</string>
     <string name="no_results">Uygulama bulunamadı</string>
     <string name="tile_shortcut">Tuşa ata</string>
-    <string name="shortcut_prompt">%1$s için 0-9 veya renkli bir tuşa basın</string>
+    <string name="shortcut_prompt">%1$s için kumandada bir tuşa basın</string>
+    <string name="quick_settings">Hızlı ayarlar</string>
+    <string name="quick_picture">Görüntü</string>
+    <string name="quick_sound">Ses</string>
     <string name="shortcut_set">%1$s artık %2$s uygulamasını açıyor</string>
     <string name="shortcut_cancelled">Tuş atanmadı</string>
     <string name="key_red">Kırmızı</string>

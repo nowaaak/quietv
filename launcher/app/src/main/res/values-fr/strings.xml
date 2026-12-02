@@ -82,7 +82,10 @@
     <string name="search_hint">Rechercher des applis</string>
     <string name="no_results">Aucune appli trouvée</string>
     <string name="tile_shortcut">Associer à une touche</string>
-    <string name="shortcut_prompt">Appuyez sur 0 à 9 ou sur une touche de couleur pour %1$s</string>
+    <string name="shortcut_prompt">Appuyez sur une touche de la télécommande pour %1$s</string>
+    <string name="quick_settings">Réglages rapides</string>
+    <string name="quick_picture">Image</string>
+    <string name="quick_sound">Son</string>
     <string name="shortcut_set">%1$s ouvre maintenant %2$s</string>
     <string name="shortcut_cancelled">Aucune touche associée</string>
     <string name="key_red">Rouge</string>

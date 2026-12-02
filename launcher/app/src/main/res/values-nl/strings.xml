@@ -82,7 +82,10 @@
     <string name="search_hint">Apps zoeken</string>
     <string name="no_results">Geen apps gevonden</string>
     <string name="tile_shortcut">Aan toets koppelen</string>
-    <string name="shortcut_prompt">Druk op 0 tot 9 of een kleurtoets voor %1$s</string>
+    <string name="shortcut_prompt">Druk op een toets van de afstandsbediening voor %1$s</string>
+    <string name="quick_settings">Snelle instellingen</string>
+    <string name="quick_picture">Beeld</string>
+    <string name="quick_sound">Geluid</string>
     <string name="shortcut_set">%1$s opent nu %2$s</string>
     <string name="shortcut_cancelled">Geen toets gekoppeld</string>
     <string name="key_red">Rood</string>

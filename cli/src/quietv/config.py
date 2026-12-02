@@ -33,6 +33,7 @@ TOP_KEYS = {
     "shortcuts",
     "startup",
     "companion",
+    "order",
     "weather",
 }
 REDIRECT_KEYS = {"enabled", "stockHomePackage", "classHint", "showStockHomeTile"}
@@ -54,6 +55,36 @@ WALLPAPER_KEYS = {"enabled", "dim", "scene"}
 SCENES = ("mountains", "lake", "dunes", "forest")
 MAX_TILE_RADIUS = 24
 SHORTCUT_KEYS = tuple(str(n) for n in range(10)) + ("red", "green", "yellow", "blue")
+RESERVED_KEYS = frozenset(
+    {
+        "dpad_up",
+        "dpad_down",
+        "dpad_left",
+        "dpad_right",
+        "dpad_center",
+        "enter",
+        "numpad_enter",
+        "back",
+        "escape",
+        "home",
+        "power",
+        "sleep",
+        "wakeup",
+        "soft_sleep",
+        "volume_up",
+        "volume_down",
+        "volume_mute",
+        "mute",
+        "menu",
+        "search",
+        "tab",
+        "space",
+        "del",
+        "unknown",
+    }
+)
+NAMED_KEY_RE = re.compile(r"^[a-z][a-z0-9_]{1,30}$")
+SHORTCUT_ACTIONS = ("quietv:inputs", "quietv:search", "quietv:settings", "quietv:quick")
 STARTUP_KEYS = {"app", "input"}
 INPUT_ID_RE = re.compile(r"^[A-Za-z0-9_.$/-]+$")
 MAX_DIM = 80
@@ -69,7 +100,7 @@ def validate(config: Any) -> list[str]:
     problems = [f"unknown key {k!r}" for k in sorted(set(config) - TOP_KEYS)]
     if config.get("version", 1) != 1:
         problems.append("version must be 1")
-    for key in ("favorites", "hidden", "extraApps"):
+    for key in ("favorites", "hidden", "extraApps", "order"):
         value = config.get(key, [])
         if not isinstance(value, list) or not all(isinstance(p, str) and is_package(p) for p in value):
             problems.append(f"{key} must be a list of package names")
@@ -131,6 +162,14 @@ def validate(config: Any) -> list[str]:
     return problems
 
 
+def is_shortcut_key(key: str) -> bool:
+    return key in SHORTCUT_KEYS or (bool(NAMED_KEY_RE.match(key)) and key not in RESERVED_KEYS)
+
+
+def is_shortcut_target(target: object) -> bool:
+    return isinstance(target, str) and (target in SHORTCUT_ACTIONS or is_package(target))
+
+
 def _weather_problems(config: dict) -> list[str]:
     weather = config.get("weather", {})
     if not isinstance(weather, dict):
@@ -166,11 +205,12 @@ def _shortcut_problems(config: dict) -> list[str]:
     if not isinstance(shortcuts, dict):
         problems.append("shortcuts must be an object")
     else:
-        for key, package in shortcuts.items():
-            if key not in SHORTCUT_KEYS:
-                problems.append(f"shortcuts: {key!r} is not a number or colour key")
-            elif not isinstance(package, str) or not is_package(package):
-                problems.append(f"shortcuts.{key} must be a package name")
+        for key, target in shortcuts.items():
+            if not is_shortcut_key(key):
+                problems.append(f"shortcuts: {key!r} is not a key quietv can use")
+            elif not is_shortcut_target(target):
+                actions = ", ".join(SHORTCUT_ACTIONS)
+                problems.append(f"shortcuts.{key} must be a package name or one of {actions}")
     startup = config.get("startup", {})
     if not isinstance(startup, dict):
         problems.append("startup must be an object")
@@ -224,6 +264,25 @@ def parse_broadcast(output: str) -> tuple[int, str]:
     if not match:
         raise ConfigError(f"unexpected reply from the launcher: {output.strip() or 'nothing'}")
     return int(match.group(1)), match.group(2) or ""
+
+
+GLOBAL_KEY_RE = re.compile(r"^\s*KEYCODE_([A-Z0-9_]+)=([^,\s]+)", re.M)
+COLOUR_KEYCODES = {"red": "prog_red", "green": "prog_green", "yellow": "prog_yellow", "blue": "prog_blue"}
+
+
+def global_keys(tv: Shell) -> dict[str, str]:
+    out = tv.shell("dumpsys window policy")
+    return {m.group(1).lower(): m.group(2) for m in GLOBAL_KEY_RE.finditer(out)}
+
+
+def unreachable_shortcuts(config: dict, keys: dict[str, str]) -> list[str]:
+    shortcuts = config.get("shortcuts") or {}
+    warnings = []
+    for key in sorted(shortcuts):
+        receiver = keys.get(COLOUR_KEYCODES.get(key, key))
+        if receiver:
+            warnings.append(f"shortcuts.{key}: this TV hands the key to {receiver}, so quietv never sees it")
+    return warnings
 
 
 def push(tv: Shell, config: dict) -> None:
