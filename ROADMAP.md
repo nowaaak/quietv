@@ -61,8 +61,37 @@ anything here.
 - [x] Reproducible builds
 - [x] `quietv update` to update the launcher in place
 
+## 0.12: Upstream sync and safety
+
+- [x] Guards and keep entries from cleanyourtv since 2026-11-12 (`com.google.android.sdksandbox`, TCL G08
+  deep standby, XGIMI home, Xiaomi channel keys)
+- [x] Home redirect looks again when Google TV's home starts itself right after the redirect
+- [x] Wallpapers decoded in sRGB
+- [x] A note that Fire TV sticks with Vega OS cannot run quietv
+
+## 0.13: Setup tools
+
+- [ ] Tile order in the config, so a reinstall keeps it
+- [ ] `quietv dns`: set Private DNS to a blocking resolver, and a guide for Pi-hole and AdGuard Home
+- [ ] `quietv scan`: find TVs with ADB on the local network
+- [ ] `quietv suggest`: a draft device list for an unknown TV, from how often other lists, cleanyourtv's
+  included, disable or keep each package
+- [ ] Close network ADB after setup and check that it is closed
+- [ ] `quietv tweak`: animation speed and other settings, with a backup of every value
+
+## 0.14: Remote and tiles
+
+- [ ] Any remote key opens an app or an action, the Settings key opens a small quick panel
+- [ ] Weather next to the clock, off by default, the only network traffic of the launcher itself
+- [ ] Your own banner per app
+- [ ] Background slideshow from your own pictures, changed when Home opens
+- [ ] Continue watching row from the Watch Next data apps publish (opt-in)
+- [ ] Apps locked behind a remote key code
+- [ ] Sleep timer, if the TVs allow it
+
 ## Later
 
+- [ ] Set up a TV without a computer: from a phone, or from the launcher through the TV's own ADB
 - [x] Privacy report: which apps can use the microphone, camera and location, which known ad and
   telemetry packages still run
 - [ ] Privacy report: which apps talk to known tracking hosts (needs network monitoring, not possible
