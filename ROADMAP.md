@@ -73,7 +73,7 @@ anything here.
 
 - [ ] Tile order in the config, so a reinstall keeps it
 - [ ] `quietv dns`: set Private DNS to a blocking resolver, and a guide for Pi-hole and AdGuard Home
-- [ ] `quietv scan`: find TVs with ADB on the local network
+- [x] `quietv scan`: find TVs with ADB on the local network
 - [ ] `quietv suggest`: a draft device list for an unknown TV, from how often other lists, cleanyourtv's
   included, disable or keep each package
 - [ ] Close network ADB after setup and check that it is closed

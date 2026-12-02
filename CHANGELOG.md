@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Added
+
+- `quietv scan` finds TVs with ADB on the local network and names the ones that already trust quietv.
+  It never asks a TV for permission, so no prompt appears on TVs you do not mean to set up.
+
 ## [0.12.0] - 2026-12-02
 
 ### Changed
