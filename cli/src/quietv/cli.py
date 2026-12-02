@@ -11,12 +11,14 @@ from quietv import (
     backup,
     config,
     devicelist,
+    dns,
     guard,
     install,
     pair,
     privacy,
     release,
     report,
+    scan,
     state,
     themes,
     wallpaper,
@@ -443,6 +445,36 @@ def cmd_redirect(args) -> None:
             print("Home redirect is " + ("on" if install.redirect_enabled(tv) else "off"))
 
 
+def cmd_dns(args) -> None:
+    with connect(args) as tv:
+        if args.action == "status":
+            current = dns.state(tv)
+            line = current.describe()
+            if current.mode == "hostname":
+                line += ", working" if dns.validated(tv, current.host) else ", not confirmed by the TV"
+            print(line)
+        elif args.action == "set":
+            host = dns.resolve_target(args.target)
+            print(f"Switching to {host} and waiting until the TV confirms it (up to {dns.WAIT_SECONDS} s)")
+            previous = dns.use_host(tv, host)
+            print(f"Private DNS: {host}. Before: {previous.describe()}. Undo with quietv dns reset.")
+        else:
+            previous = dns.reset(tv)
+            print(f"Private DNS back to the TV's default. Before: {previous.describe()}.")
+
+
+def cmd_scan(args) -> None:
+    network = scan.parse_network(args.subnet) if args.subnet else scan.local_network()
+    print(f"Looking for TVs with ADB on port {args.port} in {network}")
+    found = scan.scan(network, args.port)
+    if not found:
+        print("No TV found. Check that ADB debugging is on and the TV is awake, or pass --subnet.")
+        return
+    width = max(len(f.host) for f in found)
+    for item in found:
+        print(f"  {item.host.ljust(width)}  {item.describe()}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="quietv",
@@ -542,6 +574,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--off", action="store_true", help="remove the wallpaper")
     p.set_defaults(func=cmd_theme)
 
+    p = sub.add_parser("dns", help="block ads for every app with an encrypted DNS resolver")
+    p.add_argument("action", choices=("status", "set", "reset"))
+    p.add_argument("target", nargs="?", help=f"for set: {', '.join(dns.PRESETS)} or a DNS-over-TLS host name")
+    p.set_defaults(func=cmd_dns)
+
+    p = sub.add_parser("scan", help="find TVs with ADB on the local network")
+    p.add_argument("--subnet", help="network to search, for example 192.168.1.0/24 (default: this computer's /24)")
+    p.set_defaults(func=cmd_scan)
+
     p = sub.add_parser("screensaver", help="use the quietv clock as screensaver")
     p.add_argument("action", choices=("on", "off", "status"))
     p.set_defaults(func=cmd_screensaver)
@@ -563,6 +604,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"config {args.action} needs a file")
     if args.command == "shell" and not args.command_line:
         parser.error("shell needs a command")
+    if args.command == "dns" and (args.action == "set") != bool(args.target):
+        parser.error("dns set needs a resolver, the other actions take none")
     if args.command == "pair" and not (args.code.isdigit() and len(args.code) == 6):
         parser.error("the pairing code has six digits")
     if args.command == "theme":
@@ -581,6 +624,8 @@ def main(argv: list[str] | None = None) -> int:
         ReleaseError,
         config.ConfigError,
         pair.PairError,
+        dns.DnsError,
+        scan.ScanError,
         ValueError,
         OSError,
     ) as e:

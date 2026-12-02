@@ -20,3 +20,33 @@ cannot provide.
 quietv itself has location access on Android 10 and newer. Android only reveals the Wi-Fi network name
 to apps with location access, and the launcher shows it in the top bar. quietv never reads your
 position.
+
+## Block ads and trackers with DNS
+
+Debloating removes the packages that show ads. Apps you keep still load ads and report to trackers.
+An ad-blocking DNS resolver catches that for every app on the TV:
+
+```bash
+quietv dns set adguard      # AdGuard DNS, dns.adguard-dns.com
+quietv dns set dns4eu       # DNS4EU with ad blocking, noads.joindns4.eu
+quietv dns set dns.example.org
+quietv dns status
+quietv dns reset            # back to the TV's default
+```
+
+The TV talks to the resolver over DNS-over-TLS on port 853. quietv waits until Android confirms the
+connection and puts the old setting back if it does not within 15 seconds, so a network that blocks
+port 853 never leaves the TV without DNS.
+
+Blocking has a cost. Some streaming apps need hosts the lists block, and live streams can stall. On
+some TVs lookups are slow for a minute after standby. See
+[troubleshooting](troubleshooting.md#after-debloating) and switch back with `quietv dns reset` if an app
+misbehaves.
+
+Mullvad ended its public DNS service in November 2026, so it is not offered here.
+
+**Pi-hole or AdGuard Home.** If you run one at home, it filters every device and you need no Private DNS
+on the TV. Point the router's DNS at it. The
+[Perflyst lists](https://github.com/Perflyst/PiHoleBlocklist) (`SmartTV.txt`, `AmazonFireTV.txt`,
+`android-tracking.txt`) cover TV telemetry and Fire TV ads. Leave Private DNS on the TV at its
+default, or it bypasses your Pi-hole.

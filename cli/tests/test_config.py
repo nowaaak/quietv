@@ -17,6 +17,7 @@ EXAMPLE = {
     "inputsKey": True,
     "homeRedirect": {"enabled": True, "stockHomePackage": "com.amazon.tv.launcher"},
     "companion": {"mode": "off"},
+    "order": ["com.google.android.youtube.tv", "com.netflix.ninja"],
 }
 
 
@@ -53,6 +54,8 @@ def test_valid_config_has_no_problems():
         ({"accent": "green"}, "accent"),
         ({"theme": "blue"}, "theme"),
         ({"favorites": ["not a package"]}, "favorites"),
+        ({"order": ["x; reboot"]}, "order"),
+        ({"order": "com.netflix.ninja"}, "order"),
         ({"dock": []}, "unknown key 'dock'"),
         ({"companion": {"mode": "receive", "token": "short"}}, "token"),
         ({"companion": {"mode": "send", "token": "x" * 16}}, "companion.host"),

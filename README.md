@@ -36,6 +36,7 @@ On Fire TV: Settings → My Fire TV → Developer options → **ADB debugging**.
 
 ```bash
 uv tool install "git+https://github.com/nowaaak/quietv#subdirectory=cli"   # or: pipx install ...
+quietv scan                                                               # finds TVs with ADB on your network
 export QUIETV_HOST=192.168.1.50                                           # PowerShell: $env:QUIETV_HOST="..."
 
 quietv probe                                  # model, Android version, current home
@@ -55,6 +56,9 @@ everything after it does not.
 After a firmware update, `quietv check` finds packages the update switched back on and
 `quietv check --fix` disables them again. quietv never disables packages a TV needs to work, such as
 TV settings, the keyboard in use or the services behind the HDMI inputs, even if a device list says so.
+
+`quietv dns set adguard` blocks ads and trackers in the apps you keep, through an encrypted DNS resolver.
+See [docs/privacy.md](docs/privacy.md#block-ads-and-trackers-with-dns).
 
 ### With an AI coding agent
 
