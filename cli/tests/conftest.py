@@ -49,6 +49,14 @@ def isolated_home(monkeypatch, tmp_path):
     monkeypatch.setenv("QUIETV_HOME", str(tmp_path / "quietv-home"))
 
 
+@pytest.fixture(autouse=True)
+def no_weather_lookups(monkeypatch):
+    def refuse(url: str) -> bytes:
+        raise AssertionError(f"a test tried to reach {url}")
+
+    monkeypatch.setattr("quietv.weather._fetch", refuse)
+
+
 @pytest.fixture
 def fake_tv():
     return FakeTv

@@ -20,3 +20,16 @@ cannot provide.
 quietv itself has location access on Android 10 and newer. Android only reveals the Wi-Fi network name
 to apps with location access, and the launcher shows it in the top bar. quietv never reads your
 position.
+
+## Weather
+
+The launcher makes no network requests of its own unless you turn on the companion switch or the
+weather. The weather is off by default. When you turn it on with `quietv weather on <town>`:
+
+- your computer asks `geocoding-api.open-meteo.com` once for the town's position,
+- the TV asks `api.open-meteo.com` for the current weather at that position, rounded to about 1 km,
+  only when Home opens and at most once an hour,
+- Open-Meteo sees the TV's IP address and the rounded position. quietv sends no device id, account or
+  other data. Open-Meteo describes what it keeps in its [terms](https://open-meteo.com/en/terms).
+
+`quietv weather off` stops the requests. The place stays in the config until you remove it.

@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Added
+
+- Weather next to the date, off by default. `quietv weather on <town>` sets the place, the launcher asks
+  Open-Meteo at most once an hour when Home opens. Settings, System turns it on and off.
+
 ## [0.12.0] - 2026-12-02
 
 ### Changed

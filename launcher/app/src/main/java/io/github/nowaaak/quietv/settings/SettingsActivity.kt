@@ -22,6 +22,7 @@ import io.github.nowaaak.quietv.config.ConfigStore
 import io.github.nowaaak.quietv.config.LauncherConfig
 import io.github.nowaaak.quietv.config.StartupConfig
 import io.github.nowaaak.quietv.config.WallpaperConfig
+import io.github.nowaaak.quietv.config.WeatherConfig
 import io.github.nowaaak.quietv.firetv.HomeRedirectService
 import io.github.nowaaak.quietv.firetv.Platform
 import io.github.nowaaak.quietv.home.AppCatalog
@@ -33,6 +34,7 @@ import io.github.nowaaak.quietv.ui.ThemeColors
 import io.github.nowaaak.quietv.ui.ThemePreview
 import io.github.nowaaak.quietv.wallpaper.Scenes
 import io.github.nowaaak.quietv.wallpaper.WallpaperStore
+import java.util.Locale
 
 /**
  * Categories on the left, the settings of the focused one on the right. Moving through the
@@ -308,11 +310,28 @@ class SettingsActivity : Activity() {
                 store.update { it.copy(startup = next) }
             }
         }
+        weather(config.weather)
         row(getString(R.string.settings_tv_settings), null) {
             HomeRedirectService.passStockHomeOnce()
             AppLauncher.start(this, Intent(Settings.ACTION_SETTINGS))
         }
         row(getString(R.string.settings_about), getString(R.string.settings_version, versionName()), focusable = false) {}
+    }
+
+    private fun weather(weather: WeatherConfig) {
+        if (!weather.hasPlace) {
+            row(getString(R.string.settings_weather), getString(R.string.off), focusable = false) {}
+            hint(getString(R.string.settings_weather_place))
+            return
+        }
+        val place = weather.place.ifEmpty {
+            String.format(Locale.ROOT, "%.2f, %.2f", weather.latitude, weather.longitude)
+        }
+        val value = if (weather.enabled) "${getString(R.string.on)} · $place" else getString(R.string.off)
+        row(getString(R.string.settings_weather), value) {
+            store.update { it.copy(weather = it.weather.copy(enabled = !it.weather.enabled)) }
+        }
+        hint(getString(R.string.settings_weather_privacy))
     }
 
     /** A note in muted text, not a row: nothing to press. */

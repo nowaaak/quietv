@@ -10,7 +10,7 @@ and replaces the stock home screen with a small, fast launcher: your apps, your 
   itself instead.
 - **Reversible.** Packages are disabled, never uninstalled. Every debloat starts with a backup.
 - **Light.** Built for sets with 1 GB of RAM. No tracking, no background work, no network traffic
-  unless you switch on the optional companion feature.
+  unless you switch on the optional companion feature or the weather.
 - **One CLI for Windows, macOS and Linux**, or let an AI coding agent do the setup for you.
 
 ![quietv home screen with the favourites row](docs/screenshots/home.png)
@@ -76,6 +76,7 @@ No computer? See [docs/phone-install.md](docs/phone-install.md).
 - Inputs menu with HDMI ports, AV and Live TV through the TV input framework. It remembers the last one.
 - Search your apps with the remote. Number and colour keys open your favourite apps.
 - A clock screensaver that moves a little every minute: `quietv screensaver on`.
+- The weather next to the date, off by default: `quietv weather on Berlin`.
 - Three themes (Graphite, Sand, Glass), your own colours, tile corners and an optional wallpaper that
   stays readable.
   [Themes](docs/themes.md).

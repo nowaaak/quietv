@@ -45,8 +45,37 @@ class LauncherConfigTest {
             companion = CompanionConfig(CompanionMode.SEND, "192.168.1.20", 47202, "abcdefghijklmnop"),
             shortcuts = mapOf("1" to "com.netflix.ninja", "red" to "com.google.android.youtube.tv"),
             startup = StartupConfig(input = StartupConfig.LAST_INPUT),
+            weather = WeatherConfig(true, "Berlin", 52.52, 13.41, WeatherConfig.FAHRENHEIT),
         )
         assertEquals(config, LauncherConfig.parse(config.toJson()))
+    }
+
+    @Test
+    fun weatherIsOffWithoutAPlace() {
+        val weather = LauncherConfig.parse("{}").weather
+        assertFalse(weather.enabled)
+        assertFalse(weather.hasPlace)
+        assertEquals(weather, LauncherConfig.parse(LauncherConfig().toJson()).weather)
+    }
+
+    @Test
+    fun weatherValuesAreChecked() {
+        val error = assertThrows(InvalidConfigException::class.java) {
+            LauncherConfig.parse(
+                """{"weather": {"enabled": true, "latitude": 95, "units": "kelvin", "city": "x"}}""",
+            )
+        }
+        val message = error.message.orEmpty()
+        listOf(
+            "unknown key 'weather.city'",
+            "weather.latitude must be a number from -90 to 90",
+            "weather.enabled needs weather.latitude and weather.longitude",
+            "weather.units",
+        ).forEach { assertTrue("missing '$it' in: $message", message.contains(it)) }
+        val half = assertThrows(InvalidConfigException::class.java) {
+            LauncherConfig.parse("""{"weather": {"latitude": 10}}""")
+        }
+        assertTrue(half.message.orEmpty().contains("go together"))
     }
 
     @Test

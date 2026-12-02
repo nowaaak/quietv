@@ -55,6 +55,7 @@ import io.github.nowaaak.quietv.ui.ThemeColors
 import io.github.nowaaak.quietv.wallpaper.Scenes
 import io.github.nowaaak.quietv.wallpaper.WallpaperLook
 import io.github.nowaaak.quietv.wallpaper.WallpaperStore
+import io.github.nowaaak.quietv.weather.WeatherLine
 import java.util.Calendar
 import kotlin.math.abs
 import kotlin.math.max
@@ -81,6 +82,7 @@ class MainActivity : Activity(), TileAdapter.Listener {
     private lateinit var wifiLabel: TextView
     private lateinit var wifiDot: View
     private lateinit var wallpaper: ImageView
+    private lateinit var weather: WeatherLine
     private var themeBackground: Drawable? = null
     private lateinit var springX: SpringAnimation
     private lateinit var springY: SpringAnimation
@@ -138,6 +140,7 @@ class MainActivity : Activity(), TileAdapter.Listener {
         wifiDot = findViewById(R.id.wifiDot)
         grid = findViewById(R.id.grid)
         wallpaper = findViewById(R.id.wallpaper)
+        weather = WeatherLine(this, findViewById(R.id.weather))
         themeBackground = window.decorView.background
 
         val frame = grid.parent as View
@@ -242,6 +245,7 @@ class MainActivity : Activity(), TileAdapter.Listener {
         applyCompanionButton()
         applyAccent()
         applyWallpaper()
+        weather.show(config.weather, palette.textMuted)
         CompanionReceiverService.sync(this, config)
         RedirectRebind.restore(this)
 

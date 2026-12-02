@@ -47,6 +47,23 @@ data class WallpaperConfig(
     }
 }
 
+data class WeatherConfig(
+    val enabled: Boolean = false,
+    val place: String = "",
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val units: String = CELSIUS,
+) {
+    val hasPlace: Boolean get() = latitude != null && longitude != null
+
+    companion object {
+        const val CELSIUS = "celsius"
+        const val FAHRENHEIT = "fahrenheit"
+        val UNITS = listOf(CELSIUS, FAHRENHEIT)
+        const val MAX_PLACE_LENGTH = 60
+    }
+}
+
 data class StartupConfig(
     val app: String = "",
     val input: String = "",
@@ -72,6 +89,7 @@ data class LauncherConfig(
     val shortcuts: Map<String, String> = emptyMap(),
     val startup: StartupConfig = StartupConfig(),
     val companion: CompanionConfig = CompanionConfig(),
+    val weather: WeatherConfig = WeatherConfig(),
 ) {
 
     fun toJson(): String = JSONObject()
@@ -108,6 +126,15 @@ data class LauncherConfig(
                 .put("port", companion.port)
                 .put("token", companion.token),
         )
+        .put(
+            "weather",
+            JSONObject()
+                .put("enabled", weather.enabled)
+                .put("place", weather.place)
+                .put("latitude", weather.latitude)
+                .put("longitude", weather.longitude)
+                .put("units", weather.units),
+        )
         .toString()
 
     companion object {
@@ -132,6 +159,7 @@ data class LauncherConfig(
         private val TOP_KEYS = setOf(
             "version", "favorites", "hidden", "extraApps", "columns", "accent", "theme", "colors", "tileRadius",
             "wallpaper", "liveTvPackage", "inputsKey", "homeRedirect", "fireTv", "shortcuts", "startup", "companion",
+            "weather",
         )
         private val WALLPAPER_KEYS = setOf("enabled", "dim", "scene")
         val SHORTCUT_KEYS = (0..9).map { it.toString() } + listOf("red", "green", "yellow", "blue")
@@ -145,6 +173,7 @@ data class LauncherConfig(
             "showStockHomeTile" to "showStockHomeTile",
         )
         private val COMPANION_KEYS = setOf("mode", "host", "port", "token")
+        private val WEATHER_KEYS = setOf("enabled", "place", "latitude", "longitude", "units")
 
         fun isPackageName(value: String): Boolean = PACKAGE.matches(value)
 
@@ -238,6 +267,7 @@ data class LauncherConfig(
                 problems += "companion.host is required when companion.mode is 'send'"
             }
 
+            val weather = weather(root, problems)
             val favorites = packages(root, "favorites", problems)
             val hidden = packages(root, "hidden", problems)
             val extraApps = packages(root, "extraApps", problems)
@@ -259,6 +289,7 @@ data class LauncherConfig(
                 shortcuts = shortcuts,
                 startup = StartupConfig(startupApp, startupInput),
                 companion = CompanionConfig(mode!!, host, port as Int, token),
+                weather = weather,
             )
         }
 
@@ -306,6 +337,46 @@ data class LauncherConfig(
                 }
             }
             return result
+        }
+
+        private fun weather(root: JSONObject, problems: MutableList<String>): WeatherConfig {
+            val json = objectOrEmpty(root, "weather", problems)
+            unknownKeys(json, WEATHER_KEYS, "weather.", problems)
+            val enabled = json.opt("enabled") ?: false
+            if (enabled !is Boolean) problems += "weather.enabled must be true or false"
+            val place = json.opt("place") ?: ""
+            if (place !is String || place.length > WeatherConfig.MAX_PLACE_LENGTH) {
+                problems += "weather.place must be text of at most ${WeatherConfig.MAX_PLACE_LENGTH} characters"
+            }
+            val latitude = coordinate(json, "latitude", 90.0, problems)
+            val longitude = coordinate(json, "longitude", 180.0, problems)
+            if ((latitude == null) != (longitude == null)) {
+                problems += "weather.latitude and weather.longitude go together"
+            }
+            if (enabled == true && (latitude == null || longitude == null)) {
+                problems += "weather.enabled needs weather.latitude and weather.longitude"
+            }
+            val units = json.opt("units") ?: WeatherConfig.CELSIUS
+            if (units !in WeatherConfig.UNITS) {
+                problems += "weather.units must be ${WeatherConfig.UNITS.joinToString(" or ")}"
+            }
+            return WeatherConfig(
+                enabled = enabled as? Boolean ?: false,
+                place = place as? String ?: "",
+                latitude = latitude,
+                longitude = longitude,
+                units = units as? String ?: WeatherConfig.CELSIUS,
+            )
+        }
+
+        private fun coordinate(json: JSONObject, key: String, limit: Double, problems: MutableList<String>): Double? {
+            if (json.isNull(key)) return null
+            val value = (json.opt(key) as? Number)?.toDouble()
+            if (value == null || value.isNaN() || value !in -limit..limit) {
+                problems += "weather.$key must be a number from ${-limit.toInt()} to ${limit.toInt()}"
+                return null
+            }
+            return value
         }
 
         private fun colors(root: JSONObject, problems: MutableList<String>): Map<String, Int> {

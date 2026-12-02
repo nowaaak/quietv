@@ -20,6 +20,7 @@ from quietv import (
     state,
     themes,
     wallpaper,
+    weather,
 )
 from quietv.devicelist import CATEGORIES, TIERS, DeviceListError
 from quietv.packages import parse_package_list
@@ -428,6 +429,44 @@ def cmd_screensaver(args) -> None:
             print("quietv clock removed. The TV uses its own screensaver again.")
 
 
+def cmd_weather(args) -> None:
+    units = "fahrenheit" if args.fahrenheit else "celsius" if args.celsius else None
+    with connect(args) as tv:
+        current = config.pull(tv)
+        if args.action == "status":
+            print(weather.describe(current))
+            return
+        if args.action == "off":
+            changed = weather.updated(current, enabled=False)
+        else:
+            changed = weather.updated(current, enabled=True, place=_weather_place(tv, args), units=units)
+        config.push(tv, changed)
+        install.start_launcher(tv)
+    print(weather.describe(changed))
+    if args.action == "on":
+        print("The launcher asks Open-Meteo for the weather at most once an hour, when Home opens.")
+
+
+def _weather_place(tv: Tv, args) -> weather.Place | None:
+    if args.lat is not None:
+        return weather.Place(args.place or "", "", "", round(args.lat, 2), round(args.lon, 2))
+    if not args.place:
+        return None
+    lang = weather.language(getprop(tv, "persist.sys.locale") or getprop(tv, "ro.product.locale"))
+    matches = weather.search(args.place, lang)
+    if not matches:
+        raise Abort(f"Open-Meteo knows no place called {args.place!r}")
+    if args.pick > len(matches):
+        raise Abort(f"--pick {args.pick}: there are only {len(matches)} matches for {args.place!r}")
+    place = matches[args.pick - 1]
+    print(f"Using {place.describe()} ({place.latitude}, {place.longitude})")
+    others = [f"  --pick {i}: {p.describe()}" for i, p in enumerate(matches, 1) if i != args.pick]
+    if others:
+        print("Other matches:")
+        print("\n".join(others))
+    return place
+
+
 def cmd_redirect(args) -> None:
     with connect(args) as tv:
         if args.action == "on":
@@ -539,6 +578,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--off", action="store_true", help="remove the wallpaper")
     p.set_defaults(func=cmd_theme)
 
+    p = sub.add_parser("weather", help="show the weather on the home screen (asks Open-Meteo once an hour)")
+    p.add_argument("action", choices=("on", "off", "status"))
+    p.add_argument("place", nargs="?", help="town to look up for on, or its label with --lat and --lon")
+    p.add_argument("--pick", type=int, default=1, help="which match to use when several towns share the name")
+    p.add_argument("--lat", type=float, help="latitude instead of a town lookup")
+    p.add_argument("--lon", type=float, help="longitude instead of a town lookup")
+    unit = p.add_mutually_exclusive_group()
+    unit.add_argument("--celsius", action="store_true", help="show degrees Celsius")
+    unit.add_argument("--fahrenheit", action="store_true", help="show degrees Fahrenheit")
+    p.set_defaults(func=cmd_weather)
+
     p = sub.add_parser("screensaver", help="use the quietv clock as screensaver")
     p.add_argument("action", choices=("on", "off", "status"))
     p.set_defaults(func=cmd_screensaver)
@@ -551,6 +601,19 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("action", choices=("on", "off", "status"))
         p.set_defaults(func=cmd_redirect)
     return parser
+
+
+def _check_weather_args(parser: argparse.ArgumentParser, args) -> None:
+    if (args.lat is None) != (args.lon is None):
+        parser.error("--lat and --lon go together")
+    if args.lat is not None and not (-90 <= args.lat <= 90 and -180 <= args.lon <= 180):
+        parser.error("--lat must be from -90 to 90 and --lon from -180 to 180")
+    if args.pick < 1:
+        parser.error("--pick starts at 1")
+    if args.action != "on" and (args.place or args.lat is not None or args.fahrenheit or args.celsius):
+        parser.error(f"weather {args.action} takes no place or units")
+    if args.place and len(args.place) > config.MAX_PLACE_LENGTH:
+        parser.error(f"the place name has at most {config.MAX_PLACE_LENGTH} characters")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -569,10 +632,13 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("theme wallpaper needs an image file or --off")
         if args.dim is not None and not 0 <= args.dim <= config.MAX_DIM:
             parser.error(f"--dim must be from 0 to {config.MAX_DIM}")
+    if args.command == "weather":
+        _check_weather_args(parser, args)
     try:
         args.func(args)
     except (
         Abort,
+        weather.WeatherError,
         TvError,
         DeviceListError,
         ReleaseError,

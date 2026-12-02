@@ -73,6 +73,9 @@
     <string name="off">Wył.</string>
     <string name="settings_system">System</string>
     <string name="settings_tv_settings">Ustawienia telewizora</string>
+    <string name="settings_weather">Pogoda</string>
+    <string name="settings_weather_place">Wybierz miejsce na komputerze: quietv weather on Berlin</string>
+    <string name="settings_weather_privacy">quietv pyta Open-Meteo o pogodę najwyżej raz na godzinę. Open-Meteo widzi adres IP telewizora i miejsce.</string>
     <string name="settings_about">Informacje</string>
     <string name="settings_version">quietv %1$s</string>
     <string name="search">Szukaj</string>

@@ -73,6 +73,9 @@
     <string name="off">Kapalı</string>
     <string name="settings_system">Sistem</string>
     <string name="settings_tv_settings">TV ayarları</string>
+    <string name="settings_weather">Hava durumu</string>
+    <string name="settings_weather_place">Yeri bir bilgisayardan seçin: quietv weather on Berlin</string>
+    <string name="settings_weather_privacy">quietv hava durumunu Open-Meteo\'dan en fazla saatte bir ister. Open-Meteo, televizyonun IP adresini ve yeri görür.</string>
     <string name="settings_about">Hakkında</string>
     <string name="settings_version">quietv %1$s</string>
     <string name="search">Ara</string>
