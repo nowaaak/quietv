@@ -79,7 +79,10 @@
     <string name="search_hint">Buscar apps</string>
     <string name="no_results">No se encontraron apps</string>
     <string name="tile_shortcut">Asignar a una tecla</string>
-    <string name="shortcut_prompt">Pulsa de 0 a 9 o una tecla de color para %1$s</string>
+    <string name="shortcut_prompt">Pulsa una tecla del mando para %1$s</string>
+    <string name="quick_settings">Ajustes rápidos</string>
+    <string name="quick_picture">Imagen</string>
+    <string name="quick_sound">Sonido</string>
     <string name="shortcut_set">%1$s abre ahora %2$s</string>
     <string name="shortcut_cancelled">No se asignó ninguna tecla</string>
     <string name="key_red">Rojo</string>

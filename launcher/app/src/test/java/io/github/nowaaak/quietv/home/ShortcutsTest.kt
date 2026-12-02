@@ -19,10 +19,37 @@ class ShortcutsTest {
     }
 
     @Test
-    fun otherKeysAreNotShortcuts() {
-        assertNull(Shortcuts.keyName(KeyEvent.KEYCODE_DPAD_UP))
-        assertNull(Shortcuts.keyName(KeyEvent.KEYCODE_BACK))
-        assertNull(Shortcuts.keyName(KeyEvent.KEYCODE_VOLUME_UP))
+    fun navigationAndVolumeKeysAreNotShortcuts() {
+        val names = mapOf(
+            KeyEvent.KEYCODE_DPAD_UP to "KEYCODE_DPAD_UP",
+            KeyEvent.KEYCODE_DPAD_CENTER to "KEYCODE_DPAD_CENTER",
+            KeyEvent.KEYCODE_BACK to "KEYCODE_BACK",
+            KeyEvent.KEYCODE_HOME to "KEYCODE_HOME",
+            KeyEvent.KEYCODE_VOLUME_UP to "KEYCODE_VOLUME_UP",
+            KeyEvent.KEYCODE_POWER to "KEYCODE_POWER",
+        )
+        names.forEach { (code, name) -> assertNull(name, Shortcuts.keyName(code) { name }) }
+    }
+
+    @Test
+    fun otherNamedKeysAreShortcuts() {
+        assertEquals("settings", Shortcuts.keyName(KeyEvent.KEYCODE_SETTINGS) { "KEYCODE_SETTINGS" })
+        assertEquals("tv_input", Shortcuts.keyName(KeyEvent.KEYCODE_TV_INPUT) { "KEYCODE_TV_INPUT" })
+        assertEquals("f1", Shortcuts.named("KEYCODE_F1"))
+    }
+
+    @Test
+    fun unnamedCodesAreIgnored() {
+        assertNull(Shortcuts.named("1234"))
+        assertNull(Shortcuts.named("KEYCODE_UNKNOWN"))
+    }
+
+    @Test
+    fun numberAndColourKeysComeFirst() {
+        assertEquals(
+            listOf("1", "9", "red", "blue", "guide", "settings"),
+            Shortcuts.order(listOf("settings", "blue", "9", "guide", "red", "1")),
+        )
     }
 
     @Test

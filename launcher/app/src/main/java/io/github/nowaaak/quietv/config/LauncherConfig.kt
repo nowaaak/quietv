@@ -138,6 +138,22 @@ data class LauncherConfig(
         )
         private val WALLPAPER_KEYS = setOf("enabled", "dim", "scene")
         val SHORTCUT_KEYS = (0..9).map { it.toString() } + listOf("red", "green", "yellow", "blue")
+        val RESERVED_KEYS = setOf(
+            "dpad_up", "dpad_down", "dpad_left", "dpad_right", "dpad_center", "enter", "numpad_enter", "back",
+            "escape", "home", "power", "sleep", "wakeup", "soft_sleep", "volume_up", "volume_down", "volume_mute",
+            "mute", "menu", "search", "tab", "space", "del", "unknown",
+        )
+        const val ACTION_INPUTS = "quietv:inputs"
+        const val ACTION_SEARCH = "quietv:search"
+        const val ACTION_SETTINGS = "quietv:settings"
+        const val ACTION_QUICK = "quietv:quick"
+        val SHORTCUT_ACTIONS = listOf(ACTION_INPUTS, ACTION_SEARCH, ACTION_SETTINGS, ACTION_QUICK)
+        private val NAMED_KEY = Regex("^[a-z][a-z0-9_]{1,30}$")
+
+        fun isShortcutKey(key: String): Boolean =
+            key in SHORTCUT_KEYS || (NAMED_KEY.matches(key) && key !in RESERVED_KEYS)
+
+        fun isShortcutTarget(value: String): Boolean = isPackageName(value) || value in SHORTCUT_ACTIONS
         private val STARTUP_KEYS = setOf("app", "input")
         private val INPUT_ID = Regex("^[A-Za-z0-9_.$/-]+$")
         private val REDIRECT_KEYS = setOf("enabled", "stockHomePackage", "classHint", "showStockHomeTile")
@@ -308,11 +324,12 @@ data class LauncherConfig(
             val json = objectOrEmpty(root, "shortcuts", problems)
             val result = mutableMapOf<String, String>()
             for (key in json.keys()) {
-                val pkg = json.opt(key) as? String
+                val target = json.opt(key) as? String
                 when {
-                    key !in SHORTCUT_KEYS -> problems += "shortcuts: '$key' is not a number or colour key"
-                    pkg == null || !isPackageName(pkg) -> problems += "shortcuts.$key must be a package name"
-                    else -> result[key] = pkg
+                    !isShortcutKey(key) -> problems += "shortcuts: '$key' is not a key quietv can use"
+                    target == null || !isShortcutTarget(target) ->
+                        problems += "shortcuts.$key must be a package name or one of ${SHORTCUT_ACTIONS.joinToString()}"
+                    else -> result[key] = target
                 }
             }
             return result

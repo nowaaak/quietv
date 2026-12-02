@@ -15,6 +15,9 @@ and the project uses [Semantic Versioning](https://semver.org).
   not. `quietv dns status` and `quietv dns reset` show and undo it.
 - `quietv scan` finds TVs with ADB on the local network and names the ones that already trust quietv.
   It never asks a TV for permission, so no prompt appears on TVs you do not mean to set up.
+- Any remote key can open an app or a quietv action, not only the number and colour keys. `quietv:quick`
+  opens a small panel with Wi-Fi, Bluetooth, picture, sound and the TV settings. `quietv config push`
+  warns about keys the TV keeps for itself, such as Settings and Input on many sets.
 
 ## [0.12.0] - 2026-12-02
 

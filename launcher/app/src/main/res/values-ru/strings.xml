@@ -79,7 +79,10 @@
     <string name="search_hint">Поиск приложений</string>
     <string name="no_results">Приложения не найдены</string>
     <string name="tile_shortcut">Назначить кнопку</string>
-    <string name="shortcut_prompt">Нажмите 0–9 или цветную кнопку для %1$s</string>
+    <string name="shortcut_prompt">Нажмите кнопку на пульте для %1$s</string>
+    <string name="quick_settings">Быстрые настройки</string>
+    <string name="quick_picture">Изображение</string>
+    <string name="quick_sound">Звук</string>
     <string name="shortcut_set">%1$s теперь открывает %2$s</string>
     <string name="shortcut_cancelled">Кнопка не назначена</string>
     <string name="key_red">Красная</string>

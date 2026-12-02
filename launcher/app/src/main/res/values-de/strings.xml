@@ -82,7 +82,10 @@
     <string name="search_hint">Apps durchsuchen</string>
     <string name="no_results">Keine Apps gefunden</string>
     <string name="tile_shortcut">Taste zuweisen</string>
-    <string name="shortcut_prompt">Drücke 0 bis 9 oder eine Farbtaste für %1$s</string>
+    <string name="shortcut_prompt">Drücke eine Taste auf der Fernbedienung für %1$s</string>
+    <string name="quick_settings">Schnelleinstellungen</string>
+    <string name="quick_picture">Bild</string>
+    <string name="quick_sound">Ton</string>
     <string name="shortcut_set">%1$s öffnet jetzt %2$s</string>
     <string name="shortcut_cancelled">Keine Taste zugewiesen</string>
     <string name="key_red">Rot</string>

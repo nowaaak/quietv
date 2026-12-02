@@ -79,7 +79,10 @@
     <string name="search_hint">Pesquisar apps</string>
     <string name="no_results">Nenhuma app encontrada</string>
     <string name="tile_shortcut">Atribuir a uma tecla</string>
-    <string name="shortcut_prompt">Prima 0 a 9 ou uma tecla de cor para %1$s</string>
+    <string name="shortcut_prompt">Prima uma tecla do comando para %1$s</string>
+    <string name="quick_settings">Definições rápidas</string>
+    <string name="quick_picture">Imagem</string>
+    <string name="quick_sound">Som</string>
     <string name="shortcut_set">%1$s abre agora %2$s</string>
     <string name="shortcut_cancelled">Nenhuma tecla atribuída</string>
     <string name="key_red">Vermelho</string>
