@@ -1,0 +1,1 @@
+Remote keys can open any app, search, the settings or a quick settings panel. Optional weather next to the date. The tile order is kept in the config.
