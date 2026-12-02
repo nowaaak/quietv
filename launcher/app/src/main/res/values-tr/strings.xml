@@ -74,8 +74,13 @@
     <string name="settings_system">Sistem</string>
     <string name="settings_tv_settings">TV ayarları</string>
     <string name="settings_weather">Hava durumu</string>
-    <string name="settings_weather_place">Yeri bir bilgisayardan seçin: quietv weather on Berlin</string>
-    <string name="settings_weather_privacy">quietv hava durumunu Open-Meteo\'dan en fazla saatte bir ister. Open-Meteo, televizyonun IP adresini ve yeri görür.</string>
+    <string name="settings_weather_place">Tarihin yanında hava durumunu görmek için bir yer seçin.</string>
+    <string name="settings_weather_privacy">quietv arama sırasında yerleri ve en fazla saatte bir hava durumunu Open-Meteo\'dan ister. Open-Meteo, televizyonun IP adresini ve yeri görür.</string>
+    <string name="settings_weather_show">%1$s için hava durumunu göster</string>
+    <string name="weather_place_hint">Şehir ara</string>
+    <string name="weather_searching">Aranıyor…</string>
+    <string name="weather_no_place">Yer bulunamadı</string>
+    <string name="weather_unreachable">Open-Meteo\'ya ulaşılamıyor. Ağı kontrol edin.</string>
     <string name="settings_about">Hakkında</string>
     <string name="settings_version">quietv %1$s</string>
     <string name="search">Ara</string>

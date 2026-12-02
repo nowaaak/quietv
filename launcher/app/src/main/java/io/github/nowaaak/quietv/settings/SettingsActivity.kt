@@ -319,19 +319,22 @@ class SettingsActivity : Activity() {
     }
 
     private fun weather(weather: WeatherConfig) {
-        if (!weather.hasPlace) {
-            row(getString(R.string.settings_weather), getString(R.string.off), focusable = false) {}
-            hint(getString(R.string.settings_weather_place))
-            return
+        val value = if (weather.enabled && weather.hasPlace) {
+            val place = weather.place.ifEmpty {
+                String.format(Locale.ROOT, "%.2f, %.2f", weather.latitude, weather.longitude)
+            }
+            "${getString(R.string.on)} · $place"
+        } else {
+            getString(R.string.off)
         }
-        val place = weather.place.ifEmpty {
-            String.format(Locale.ROOT, "%.2f, %.2f", weather.latitude, weather.longitude)
+        row(getString(R.string.settings_weather), value, rerender = false) { anchor ->
+            val index = focusableIndex(anchor)
+            WeatherPicker(this, palette, weather) { next ->
+                store.update { it.copy(weather = next) }
+                if (!isFinishing && !isDestroyed) render(index)
+            }.show(anchor)
         }
-        val value = if (weather.enabled) "${getString(R.string.on)} · $place" else getString(R.string.off)
-        row(getString(R.string.settings_weather), value) {
-            store.update { it.copy(weather = it.weather.copy(enabled = !it.weather.enabled)) }
-        }
-        hint(getString(R.string.settings_weather_privacy))
+        if (!weather.hasPlace) hint(getString(R.string.settings_weather_place))
     }
 
     /** A note in muted text, not a row: nothing to press. */
