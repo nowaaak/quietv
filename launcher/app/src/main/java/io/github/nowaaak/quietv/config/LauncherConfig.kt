@@ -72,6 +72,7 @@ data class LauncherConfig(
     val shortcuts: Map<String, String> = emptyMap(),
     val startup: StartupConfig = StartupConfig(),
     val companion: CompanionConfig = CompanionConfig(),
+    val order: List<String> = emptyList(),
 ) {
 
     fun toJson(): String = JSONObject()
@@ -108,6 +109,7 @@ data class LauncherConfig(
                 .put("port", companion.port)
                 .put("token", companion.token),
         )
+        .put("order", JSONArray(order))
         .toString()
 
     companion object {
@@ -132,6 +134,7 @@ data class LauncherConfig(
         private val TOP_KEYS = setOf(
             "version", "favorites", "hidden", "extraApps", "columns", "accent", "theme", "colors", "tileRadius",
             "wallpaper", "liveTvPackage", "inputsKey", "homeRedirect", "fireTv", "shortcuts", "startup", "companion",
+            "order",
         )
         private val WALLPAPER_KEYS = setOf("enabled", "dim", "scene")
         val SHORTCUT_KEYS = (0..9).map { it.toString() } + listOf("red", "green", "yellow", "blue")
@@ -241,6 +244,7 @@ data class LauncherConfig(
             val favorites = packages(root, "favorites", problems)
             val hidden = packages(root, "hidden", problems)
             val extraApps = packages(root, "extraApps", problems)
+            val order = packages(root, "order", problems)
             if (problems.isNotEmpty()) throw InvalidConfigException(problems.joinToString("; "))
 
             return LauncherConfig(
@@ -259,7 +263,13 @@ data class LauncherConfig(
                 shortcuts = shortcuts,
                 startup = StartupConfig(startupApp, startupInput),
                 companion = CompanionConfig(mode!!, host, port as Int, token),
+                order = order,
             )
+        }
+
+        fun parsePushed(json: String, currentOrder: List<String>): LauncherConfig {
+            val config = parse(json)
+            return if (JSONObject(json).has("order")) config else config.copy(order = currentOrder)
         }
 
         private fun unknownKeys(obj: JSONObject, allowed: Set<String>, prefix: String, problems: MutableList<String>) {

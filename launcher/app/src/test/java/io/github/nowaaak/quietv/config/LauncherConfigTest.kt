@@ -45,8 +45,35 @@ class LauncherConfigTest {
             companion = CompanionConfig(CompanionMode.SEND, "192.168.1.20", 47202, "abcdefghijklmnop"),
             shortcuts = mapOf("1" to "com.netflix.ninja", "red" to "com.google.android.youtube.tv"),
             startup = StartupConfig(input = StartupConfig.LAST_INPUT),
+            order = listOf("com.google.android.youtube.tv", "com.netflix.ninja", "com.amazon.cloud9"),
         )
         assertEquals(config, LauncherConfig.parse(config.toJson()))
+    }
+
+    @Test
+    fun pushedConfigWithoutOrderKeepsTheTilesWhereTheyAre() {
+        val current = listOf("tv.twitch.android.app", "com.netflix.ninja")
+        val config = LauncherConfig.parsePushed("""{"columns": 6}""", current)
+        assertEquals(current, config.order)
+        assertEquals(6, config.columns)
+    }
+
+    @Test
+    fun pushedOrderReplacesTheCurrentOne() {
+        val current = listOf("tv.twitch.android.app", "com.netflix.ninja")
+        assertEquals(
+            listOf("com.netflix.ninja"),
+            LauncherConfig.parsePushed("""{"order": ["com.netflix.ninja"]}""", current).order,
+        )
+        assertEquals(emptyList<String>(), LauncherConfig.parsePushed("""{"order": []}""", current).order)
+    }
+
+    @Test
+    fun orderMustHoldPackageNames() {
+        val error = assertThrows(InvalidConfigException::class.java) {
+            LauncherConfig.parse("""{"order": ["x; reboot"]}""")
+        }
+        assertTrue(error.message!!.contains("order"))
     }
 
     @Test

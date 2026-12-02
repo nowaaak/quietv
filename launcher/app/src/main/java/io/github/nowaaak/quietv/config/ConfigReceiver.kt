@@ -25,7 +25,7 @@ class ConfigReceiver : BroadcastReceiver() {
                 }
                 try {
                     val json = String(Base64.decode(encoded, Base64.DEFAULT), Charsets.UTF_8)
-                    store.save(LauncherConfig.parse(json))
+                    store.save(LauncherConfig.parsePushed(json, store.load().order))
                     Platform.syncHomeEntry(context)
                     setResult(Activity.RESULT_OK, null, null)
                 } catch (e: IllegalArgumentException) {

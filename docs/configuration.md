@@ -9,8 +9,8 @@ quietv config check my-tv.json    # validate without touching the TV
 quietv config push my-tv.json     # apply and bring the launcher to the front
 ```
 
-`push` replaces the whole config. Keys you leave out fall back to their defaults. Tile order is stored
-separately and survives a push. Reset it in Settings, Apps.
+`push` replaces the whole config. Keys you leave out fall back to their defaults, except `order`: a
+file without it keeps the tiles where they are. Reset the order in Settings, Apps.
 
 ## Example
 
@@ -50,10 +50,6 @@ More in [examples/](examples/).
 | `homeRedirect.stockHomePackage` | `""` | The home app to redirect. Empty means `com.amazon.tv.launcher` on Fire OS and nothing elsewhere. `quietv install` fills it in on Google TV. |
 | `homeRedirect.classHint` | `"HomeActivity"` | Part of the stock home activity's class name. Other activities of the same app, such as its settings, are left alone. |
 | `homeRedirect.showStockHomeTile` | `false` | Add a tile that opens the stock home once. |
-
-Configs from quietv 0.2 and older call `homeRedirect` `fireTv`, with the keys `redirectHome`,
-`stockHomePackage`, `stockHomeClassHint` and `showStockHomeTile`. They still work. `quietv config pull`
-writes the new name.
 | `shortcuts` | `{}` | Keys that open an app on the home screen: `"0"` to `"9"`, `"red"`, `"green"`, `"yellow"`, `"blue"`, each mapped to a package name. Set them on the TV too: hold OK on a tile, Assign to key. |
 | `startup.app` | `""` | App to open once after the TV restarts. |
 | `startup.input` | `""` | TV input to open once after a restart instead: `"last"` for the input you used last, or an input id from `quietv report`. Use `app` or `input`, not both. |
@@ -61,6 +57,11 @@ writes the new name.
 | `companion.host` | `""` | Address of the receiving device, for `"send"`. |
 | `companion.port` | `47201` | TCP port, 1024 to 65535. |
 | `companion.token` | `""` | Shared secret, at least 16 letters, digits, `-` or `_`. Required unless the mode is `"off"`. |
+| `order` | `[]` | Every tile in the order you moved them to, favourites first. The first `columns` entries form the favourites row. `quietv config pull` writes it, so a reinstall keeps your order. Apps not listed follow `favorites`, then sort by name. |
+
+Configs from quietv 0.2 and older call `homeRedirect` `fireTv`, with the keys `redirectHome`,
+`stockHomePackage`, `stockHomeClassHint` and `showStockHomeTile`. They still work. `quietv config pull`
+writes the new name.
 
 Package names: `quietv shell pm list packages` lists all of them. In the launcher, hold OK on a tile
 and choose App info.
