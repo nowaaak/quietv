@@ -1,4 +1,4 @@
-__version__ = "0.11.0"
+__version__ = "0.12.0"
 
 PACKAGE = "io.github.nowaaak.quietv"
 REPO = "nowaaak/quietv"
