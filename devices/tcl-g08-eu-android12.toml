@@ -257,3 +257,7 @@ reason = "Live TV and HDMI playback"
 [[keep]]
 id = "com.tcl.tvinput"
 reason = "provides the HDMI and tuner inputs"
+
+[[keep]]
+id = "com.mediatek.backgrounddetection"
+reason = "takes part in deep standby, without it a G08 on Google TV 14 never suspends and stays half awake (cleanyourtv #4499)"

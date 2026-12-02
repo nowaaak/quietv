@@ -12,6 +12,13 @@ An accessibility service watches for the stock home activity coming to the front
 instead. Amazon's home is visible for a moment, typically 0.5 to 0.9 seconds on a Fire TV Stick 4K Max
 (Fire OS 8).
 
+## Sticks with Vega OS
+
+Some newer sticks run Vega OS instead of Fire OS, among them the Fire TV Stick 4K Select and the 2026
+Fire TV Stick HD. Vega OS is not Android: it offers no Android ADB and cannot run Android apps, so quietv
+does not work on it. Its version number starts with 1 or 2 (Settings, My Fire TV, About), while Fire OS
+versions start with 5 or higher. Check this before you buy a stick for quietv.
+
 ## Set up
 
 ```bash

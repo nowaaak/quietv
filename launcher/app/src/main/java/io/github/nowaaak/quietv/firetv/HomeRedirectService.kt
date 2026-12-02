@@ -25,8 +25,10 @@ class HomeRedirectService : AccessibilityService(), SharedPreferences.OnSharedPr
     private var redirect = false
 
     private val grace = AssistantGrace()
+    private val recheck = RedirectRecheck()
     private val handler = Handler(Looper.getMainLooper())
-    private val pendingRedirect = Runnable { startLauncher() }
+    private val pendingRedirect = Runnable { redirectToLauncher() }
+    private val recheckRedirect = Runnable { recheckRedirect() }
     private var settle = false
     private var otherStockWindowAt = 0L
 
@@ -48,6 +50,7 @@ class HomeRedirectService : AccessibilityService(), SharedPreferences.OnSharedPr
     override fun onDestroy() {
         connected = false
         handler.removeCallbacks(pendingRedirect)
+        handler.removeCallbacks(recheckRedirect)
         store?.unregister(this)
         super.onDestroy()
     }
@@ -69,24 +72,34 @@ class HomeRedirectService : AccessibilityService(), SharedPreferences.OnSharedPr
         val stock = stockHome
         if (!redirect || stock.isEmpty()) return
         grace.windowShown(pkg, SystemClock.uptimeMillis())
+        val cls = event.className?.toString()
+
+        if (pkg != stock && !(pkg == packageName && cls in HOME_CLASSES)) {
+            recheck.otherWindowShown()
+        }
 
         if (pkg == stock) {
-            val cls = event.className?.toString() ?: return
+            cls ?: return
             val now = SystemClock.uptimeMillis()
             if (!cls.contains(classHint)) {
+                if (!cls.startsWith("android.")) recheck.otherWindowShown()
                 if (settle && !cls.startsWith("android.")) {
                     otherStockWindowAt = now
                     handler.removeCallbacks(pendingRedirect)
                 }
                 return
             }
-            if (allowStock || grace.active(now)) return
+            if (allowStock || grace.active(now)) {
+                recheck.cancel()
+                return
+            }
             if (now < passStockUntil) {
                 passStockUntil = 0
+                recheck.cancel()
                 return
             }
             if (!settle) {
-                startLauncher()
+                redirectToLauncher()
             } else if (now - otherStockWindowAt >= OTHER_WINDOW_MS) {
                 handler.removeCallbacks(pendingRedirect)
                 handler.postDelayed(pendingRedirect, SETTLE_MS)
@@ -94,6 +107,24 @@ class HomeRedirectService : AccessibilityService(), SharedPreferences.OnSharedPr
         } else if (pkg != "android" && !pkg.startsWith("com.android.") && !pkg.startsWith(QUICK_SETTINGS)) {
             allowStock = false
         }
+    }
+
+    private fun redirectToLauncher() {
+        recheck.redirected(SystemClock.uptimeMillis())
+        startLauncher()
+        handler.removeCallbacks(recheckRedirect)
+        handler.postDelayed(recheckRedirect, RedirectRecheck.INTERVAL_MS)
+    }
+
+    private fun recheckRedirect() {
+        val now = SystemClock.uptimeMillis()
+        if (!redirect || allowStock || grace.active(now) || now < passStockUntil) {
+            recheck.cancel()
+            return
+        }
+        if (!recheck.again(homeResumedAt)) return
+        startLauncher()
+        handler.postDelayed(recheckRedirect, RedirectRecheck.INTERVAL_MS)
     }
 
     private fun startLauncher() {
@@ -112,10 +143,14 @@ class HomeRedirectService : AccessibilityService(), SharedPreferences.OnSharedPr
         private const val SETTLE_MS = 150L
         private const val OTHER_WINDOW_MS = 500L
         private const val QUICK_SETTINGS = "com.amazon.tv.quicksettings"
+        private val HOME_CLASSES = setOf(MainActivity::class.java.name, "io.github.nowaaak.quietv.HomeEntry")
 
         @Volatile
         var connected = false
             private set
+
+        @Volatile
+        var homeResumedAt = 0L
 
         @Volatile
         private var allowStock = false

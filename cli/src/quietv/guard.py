@@ -21,6 +21,7 @@ PROTECTED = {
     "com.android.inputdevices": "remote and keyboard layouts",
     "com.android.location.fused": "location provider, a TCL TV boot-looped into recovery without it",
     "com.android.sdksandbox": "Privacy Sandbox runtime, Google TV 14 stays on the boot logo without it",
+    "com.google.android.sdksandbox": "Privacy Sandbox runtime, Android does not boot without it",
     "android.ext.services": "core system services",
     "android.ext.shared": "core shared library",
     "com.android.ext.services": "core system services",
@@ -36,6 +37,7 @@ PROTECTED = {
     "com.mediatek.tv.agent": "MediaTek TV agent, part of the TV service",
     "com.cltv.mal": "TV middleware, a Haier TV restarted in a loop without it",
     "com.cvte.tv.launcher.space": "the CVTE stock home, these TVs do not boot without it",
+    "com.xgimi.home": "the XGIMI stock home, a projector hung at every cold boot without it",
     "com.google.android.tungsten.setupwraith": "Google TV setup, holds Wi-Fi and Cast credentials on some devices",
     PACKAGE: "quietv itself",
 }

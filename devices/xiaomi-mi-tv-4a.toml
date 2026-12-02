@@ -14,6 +14,9 @@ Known quirk: default_input_method points at com.baidu.input, which is not instal
 appears in search fields. Fix: quietv shell ime set com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 On QTG3 firmware the Input button opens com.google.android.tvlauncher/.inputs.InputsPanelActivity, and the
 PatchWall button stops working once com.mitv.tvhome.atv is disabled (cleanyourtv #2446).
+Live TV on QTG3 needs com.google.android.tvlauncher. With it disabled, CH+, CH- and the number keys do nothing in
+Live TV (cleanyourtv #4346). Install with quietv install --keep-stock-launcher, so quietv becomes Home and
+tvlauncher stays enabled.
 """
 
 [[package]]
@@ -126,3 +129,7 @@ tier = "advanced"
 [[keep]]
 id = "mitv.service"
 reason = "without it the picture menu takes 30 to 40 seconds to open (cleanyourtv #3085, MiTV-MOOQ1)"
+
+[[keep]]
+id = "com.google.android.tvlauncher"
+reason = "Live TV needs it, without it CH+, CH- and the number keys stop changing channels (cleanyourtv #4346)"
