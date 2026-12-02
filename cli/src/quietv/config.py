@@ -50,6 +50,36 @@ WALLPAPER_KEYS = {"enabled", "dim", "scene"}
 SCENES = ("mountains", "lake", "dunes", "forest")
 MAX_TILE_RADIUS = 24
 SHORTCUT_KEYS = tuple(str(n) for n in range(10)) + ("red", "green", "yellow", "blue")
+RESERVED_KEYS = frozenset(
+    {
+        "dpad_up",
+        "dpad_down",
+        "dpad_left",
+        "dpad_right",
+        "dpad_center",
+        "enter",
+        "numpad_enter",
+        "back",
+        "escape",
+        "home",
+        "power",
+        "sleep",
+        "wakeup",
+        "soft_sleep",
+        "volume_up",
+        "volume_down",
+        "volume_mute",
+        "mute",
+        "menu",
+        "search",
+        "tab",
+        "space",
+        "del",
+        "unknown",
+    }
+)
+NAMED_KEY_RE = re.compile(r"^[a-z][a-z0-9_]{1,30}$")
+SHORTCUT_ACTIONS = ("quietv:inputs", "quietv:search", "quietv:settings", "quietv:quick")
 STARTUP_KEYS = {"app", "input"}
 INPUT_ID_RE = re.compile(r"^[A-Za-z0-9_.$/-]+$")
 MAX_DIM = 80
@@ -126,17 +156,26 @@ def validate(config: Any) -> list[str]:
     return problems
 
 
+def is_shortcut_key(key: str) -> bool:
+    return key in SHORTCUT_KEYS or (bool(NAMED_KEY_RE.match(key)) and key not in RESERVED_KEYS)
+
+
+def is_shortcut_target(target: object) -> bool:
+    return isinstance(target, str) and (target in SHORTCUT_ACTIONS or is_package(target))
+
+
 def _shortcut_problems(config: dict) -> list[str]:
     problems = []
     shortcuts = config.get("shortcuts", {})
     if not isinstance(shortcuts, dict):
         problems.append("shortcuts must be an object")
     else:
-        for key, package in shortcuts.items():
-            if key not in SHORTCUT_KEYS:
-                problems.append(f"shortcuts: {key!r} is not a number or colour key")
-            elif not isinstance(package, str) or not is_package(package):
-                problems.append(f"shortcuts.{key} must be a package name")
+        for key, target in shortcuts.items():
+            if not is_shortcut_key(key):
+                problems.append(f"shortcuts: {key!r} is not a key quietv can use")
+            elif not is_shortcut_target(target):
+                actions = ", ".join(SHORTCUT_ACTIONS)
+                problems.append(f"shortcuts.{key} must be a package name or one of {actions}")
     startup = config.get("startup", {})
     if not isinstance(startup, dict):
         problems.append("startup must be an object")

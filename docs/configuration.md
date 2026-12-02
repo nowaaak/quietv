@@ -54,7 +54,7 @@ More in [examples/](examples/).
 Configs from quietv 0.2 and older call `homeRedirect` `fireTv`, with the keys `redirectHome`,
 `stockHomePackage`, `stockHomeClassHint` and `showStockHomeTile`. They still work. `quietv config pull`
 writes the new name.
-| `shortcuts` | `{}` | Keys that open an app on the home screen: `"0"` to `"9"`, `"red"`, `"green"`, `"yellow"`, `"blue"`, each mapped to a package name. Set them on the TV too: hold OK on a tile, Assign to key. |
+| `shortcuts` | `{}` | Keys that open something on the home screen. A key is `"0"` to `"9"`, `"red"`, `"green"`, `"yellow"`, `"blue"` or the Android key name in lower case without `KEYCODE_`, such as `"settings"`, `"guide"` or `"tv_input"`. Navigation, volume, power, Back, Home, Menu and Search keep their usual job. Each key maps to a package name or to an action: `quietv:inputs`, `quietv:search`, `quietv:settings` (the quietv settings) or `quietv:quick` (a small panel with Wi-Fi, Bluetooth, picture, sound and the TV settings). Assign apps on the TV too: hold OK on a tile, Assign to key, then press any key. |
 | `startup.app` | `""` | App to open once after the TV restarts. |
 | `startup.input` | `""` | TV input to open once after a restart instead: `"last"` for the input you used last, or an input id from `quietv report`. Use `app` or `input`, not both. |
 | `companion.mode` | `"off"` | `"send"`, `"receive"` or `"off"`. See below. |

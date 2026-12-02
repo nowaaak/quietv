@@ -79,7 +79,10 @@
     <string name="search_hint">Szukaj aplikacji</string>
     <string name="no_results">Nie znaleziono aplikacji</string>
     <string name="tile_shortcut">Przypisz do klawisza</string>
-    <string name="shortcut_prompt">Naciśnij 0–9 lub kolorowy klawisz dla %1$s</string>
+    <string name="shortcut_prompt">Naciśnij klawisz na pilocie dla %1$s</string>
+    <string name="quick_settings">Szybkie ustawienia</string>
+    <string name="quick_picture">Obraz</string>
+    <string name="quick_sound">Dźwięk</string>
     <string name="shortcut_set">%1$s otwiera teraz %2$s</string>
     <string name="shortcut_cancelled">Nie przypisano klawisza</string>
     <string name="key_red">Czerwony</string>

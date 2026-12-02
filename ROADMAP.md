@@ -81,7 +81,7 @@ anything here.
 
 ## 0.14: Remote and tiles
 
-- [ ] Any remote key opens an app or an action, the Settings key opens a small quick panel
+- [x] Any remote key opens an app or an action, the Settings key can open a small quick panel
 - [ ] Weather next to the clock, off by default, the only network traffic of the launcher itself
 - [ ] Your own banner per app
 - [ ] Background slideshow from your own pictures, changed when Home opens

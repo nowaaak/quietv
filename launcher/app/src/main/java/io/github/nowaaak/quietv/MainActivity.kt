@@ -43,6 +43,7 @@ import io.github.nowaaak.quietv.home.Direction
 import io.github.nowaaak.quietv.home.FocusRing
 import io.github.nowaaak.quietv.home.GridNavigator
 import io.github.nowaaak.quietv.home.SectionDecoration
+import io.github.nowaaak.quietv.home.QuickPanel
 import io.github.nowaaak.quietv.home.Shortcuts
 import io.github.nowaaak.quietv.home.TileAdapter
 import io.github.nowaaak.quietv.inputs.InputsMenu
@@ -569,12 +570,22 @@ class MainActivity : Activity(), TileAdapter.Listener {
             openSearch()
             return true
         }
-        val pkg = key?.let { config.shortcuts[it] }
-        if (pkg != null && movingPos < 0 && tileMenu?.isShowing != true) {
-            openPackage(pkg)
+        val target = key?.let { config.shortcuts[it] }
+        if (target != null && movingPos < 0 && tileMenu?.isShowing != true) {
+            openShortcut(target)
             return true
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    private fun openShortcut(target: String) {
+        when (target) {
+            LauncherConfig.ACTION_INPUTS -> findViewById<View>(R.id.btnInputs).performClick()
+            LauncherConfig.ACTION_SEARCH -> openSearch()
+            LauncherConfig.ACTION_SETTINGS -> startActivity(Intent(this, SettingsActivity::class.java))
+            LauncherConfig.ACTION_QUICK -> QuickPanel(this, root, palette, config.accent).show(findViewById(R.id.btnSettings))
+            else -> openPackage(target)
+        }
     }
 
     private fun openSearch() {

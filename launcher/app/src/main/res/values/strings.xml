@@ -88,7 +88,11 @@
     <string name="search_hint">Search apps</string>
     <string name="no_results">No apps found</string>
     <string name="tile_shortcut">Assign to key</string>
-    <string name="shortcut_prompt">Press 0 to 9 or a colour key for %1$s</string>
+    <string name="shortcut_prompt">Press a key on the remote for %1$s</string>
+    <string name="quick_settings">Quick settings</string>
+    <string name="quick_picture">Picture</string>
+    <string name="quick_sound">Sound</string>
+    <string name="bluetooth" translatable="false">Bluetooth</string>
     <string name="shortcut_set">%1$s now opens %2$s</string>
     <string name="shortcut_cancelled">No key assigned</string>
     <string name="key_red">Red</string>

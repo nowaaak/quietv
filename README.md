@@ -74,7 +74,7 @@ No computer? See [docs/phone-install.md](docs/phone-install.md).
 - One focus ring that springs from tile to tile. The focused favourite's name stands above the row.
 - Hold OK on a tile to move it, hide it or open its app info.
 - Inputs menu with HDMI ports, AV and Live TV through the TV input framework. It remembers the last one.
-- Search your apps with the remote. Number and colour keys open your favourite apps.
+- Search your apps with the remote. Any key on the remote can open a favourite app or a quick settings panel.
 - A clock screensaver that moves a little every minute: `quietv screensaver on`.
 - Three themes (Graphite, Sand, Glass), your own colours, tile corners and an optional wallpaper that
   stays readable.
