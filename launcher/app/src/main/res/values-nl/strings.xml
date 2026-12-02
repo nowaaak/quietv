@@ -73,6 +73,9 @@
     <string name="off">Uit</string>
     <string name="settings_system">Systeem</string>
     <string name="settings_tv_settings">Tv-instellingen</string>
+    <string name="settings_weather">Weer</string>
+    <string name="settings_weather_place">Kies een plaats op een computer: quietv weather on Berlin</string>
+    <string name="settings_weather_privacy">quietv vraagt het weer hooguit één keer per uur op bij Open-Meteo. Open-Meteo ziet het IP-adres van de tv en de plaats.</string>
     <string name="settings_about">Over</string>
     <string name="settings_version">quietv %1$s</string>
     <string name="search">Zoeken</string>

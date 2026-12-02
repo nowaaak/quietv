@@ -34,6 +34,7 @@ TOP_KEYS = {
     "startup",
     "companion",
     "order",
+    "weather",
 }
 REDIRECT_KEYS = {"enabled", "stockHomePackage", "classHint", "showStockHomeTile"}
 LEGACY_REDIRECT_KEYS = {
@@ -43,6 +44,9 @@ LEGACY_REDIRECT_KEYS = {
     "showStockHomeTile": "showStockHomeTile",
 }
 COMPANION_KEYS = {"mode", "host", "port", "token"}
+WEATHER_KEYS = {"enabled", "place", "latitude", "longitude", "units"}
+WEATHER_UNITS = ("celsius", "fahrenheit")
+MAX_PLACE_LENGTH = 60
 THEMES = ("graphite", "sand", "glass")
 # Removed or renamed themes, still accepted so older configs keep working.
 LEGACY_THEMES = ("dark", "light", "paper", "midnight", "slate", "forest")
@@ -137,6 +141,7 @@ def validate(config: Any) -> list[str]:
 
     problems += _redirect_problems(config)
     problems += _shortcut_problems(config)
+    problems += _weather_problems(config)
 
     companion = config.get("companion", {})
     if not isinstance(companion, dict):
@@ -163,6 +168,35 @@ def is_shortcut_key(key: str) -> bool:
 
 def is_shortcut_target(target: object) -> bool:
     return isinstance(target, str) and (target in SHORTCUT_ACTIONS or is_package(target))
+
+
+def _weather_problems(config: dict) -> list[str]:
+    weather = config.get("weather", {})
+    if not isinstance(weather, dict):
+        return ["weather must be an object"]
+    problems = [f"weather: unknown key {k!r}" for k in sorted(set(weather) - WEATHER_KEYS)]
+    enabled = weather.get("enabled", False)
+    if not isinstance(enabled, bool):
+        problems.append("weather.enabled must be true or false")
+    place = weather.get("place", "")
+    if not isinstance(place, str) or len(place) > MAX_PLACE_LENGTH:
+        problems.append(f"weather.place must be text of at most {MAX_PLACE_LENGTH} characters")
+    coordinates = {}
+    for key, limit in (("latitude", 90), ("longitude", 180)):
+        value = weather.get(key)
+        if value is None:
+            continue
+        if isinstance(value, bool) or not isinstance(value, int | float) or not -limit <= value <= limit:
+            problems.append(f"weather.{key} must be a number from -{limit} to {limit}")
+        else:
+            coordinates[key] = value
+    if (weather.get("latitude") is None) != (weather.get("longitude") is None):
+        problems.append("weather.latitude and weather.longitude go together")
+    if enabled is True and len(coordinates) < 2:
+        problems.append("weather.enabled needs weather.latitude and weather.longitude")
+    if weather.get("units", "celsius") not in WEATHER_UNITS:
+        problems.append(f"weather.units must be {' or '.join(WEATHER_UNITS)}")
+    return problems
 
 
 def _shortcut_problems(config: dict) -> list[str]:

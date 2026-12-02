@@ -82,7 +82,7 @@ anything here.
 ## 0.14: Remote and tiles
 
 - [x] Any remote key opens an app or an action, and a small quick settings panel
-- [ ] Weather next to the clock, off by default, the only network traffic of the launcher itself
+- [x] Weather next to the clock, off by default, the only network traffic of the launcher itself
 - [ ] Your own banner per app
 - [ ] Background slideshow from your own pictures, changed when Home opens
 - [ ] Continue watching row from the Watch Next data apps publish (opt-in)

@@ -73,6 +73,9 @@
     <string name="off">Desactivado</string>
     <string name="settings_system">Sistema</string>
     <string name="settings_tv_settings">Ajustes de la TV</string>
+    <string name="settings_weather">Tiempo</string>
+    <string name="settings_weather_place">Elige un lugar desde un ordenador: quietv weather on Berlin</string>
+    <string name="settings_weather_privacy">quietv pide el tiempo a Open-Meteo como mucho una vez por hora. Open-Meteo ve la dirección IP del televisor y el lugar.</string>
     <string name="settings_about">Información</string>
     <string name="settings_version">quietv %1$s</string>
     <string name="search">Buscar</string>

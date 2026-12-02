@@ -76,6 +76,9 @@
     <string name="off">Aus</string>
     <string name="settings_system">System</string>
     <string name="settings_tv_settings">TV-Einstellungen</string>
+    <string name="settings_weather">Wetter</string>
+    <string name="settings_weather_place">Wähle den Ort am Computer: quietv weather on Berlin</string>
+    <string name="settings_weather_privacy">quietv fragt Open-Meteo höchstens einmal pro Stunde nach dem Wetter. Open-Meteo sieht dabei die IP-Adresse des Fernsehers und den Ort.</string>
     <string name="settings_about">Info</string>
     <string name="settings_version">quietv %1$s</string>
     <string name="search">Suchen</string>

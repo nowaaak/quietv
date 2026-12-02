@@ -62,9 +62,35 @@ More in [examples/](examples/).
 Configs from quietv 0.2 and older call `homeRedirect` `fireTv`, with the keys `redirectHome`,
 `stockHomePackage`, `stockHomeClassHint` and `showStockHomeTile`. They still work. `quietv config pull`
 writes the new name.
+| `weather.enabled` | `false` | Show the weather next to the date. Needs `latitude` and `longitude`. See [Weather](#weather). |
+| `weather.place` | `""` | Name shown in the settings, at most 60 characters. |
+| `weather.latitude` | none | -90 to 90. Set it with `quietv weather on <town>`. |
+| `weather.longitude` | none | -180 to 180. |
+| `weather.units` | `"celsius"` | `"celsius"` or `"fahrenheit"`. |
 
 Package names: `quietv shell pm list packages` lists all of them. In the launcher, hold OK on a tile
 and choose App info.
+
+## Weather
+
+Off by default. Turn it on from a computer:
+
+```bash
+quietv weather on Berlin
+quietv weather on Springfield --pick 3     # when several towns share the name
+quietv weather on Home --lat 52.52 --lon 13.41 --fahrenheit
+quietv weather off
+quietv weather status
+```
+
+`quietv weather on` looks the town up with Open-Meteo's geocoding from your computer, rounds the
+position to two decimals (about 1 km) and writes it into the config. On the TV, Settings, System turns
+the weather on and off once a place is set.
+
+The launcher asks `api.open-meteo.com` for the current temperature and sky only when Home opens, and at
+most once an hour, even when a request fails. It shows nothing if the last answer is older than three
+hours. Open-Meteo needs no account or key. It sees the TV's IP address and the rounded position. See
+[privacy.md](privacy.md#weather).
 
 ## After a restart
 

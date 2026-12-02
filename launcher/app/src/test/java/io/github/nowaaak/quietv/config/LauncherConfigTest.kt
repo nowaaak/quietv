@@ -50,6 +50,7 @@ class LauncherConfigTest {
             ),
             startup = StartupConfig(input = StartupConfig.LAST_INPUT),
             order = listOf("com.google.android.youtube.tv", "com.netflix.ninja", "com.amazon.cloud9"),
+            weather = WeatherConfig(true, "Berlin", 52.52, 13.41, WeatherConfig.FAHRENHEIT),
         )
         assertEquals(config, LauncherConfig.parse(config.toJson()))
     }
@@ -78,6 +79,34 @@ class LauncherConfigTest {
             LauncherConfig.parse("""{"order": ["x; reboot"]}""")
         }
         assertTrue(error.message!!.contains("order"))
+    }
+
+    @Test
+    fun weatherIsOffWithoutAPlace() {
+        val weather = LauncherConfig.parse("{}").weather
+        assertFalse(weather.enabled)
+        assertFalse(weather.hasPlace)
+        assertEquals(weather, LauncherConfig.parse(LauncherConfig().toJson()).weather)
+    }
+
+    @Test
+    fun weatherValuesAreChecked() {
+        val error = assertThrows(InvalidConfigException::class.java) {
+            LauncherConfig.parse(
+                """{"weather": {"enabled": true, "latitude": 95, "units": "kelvin", "city": "x"}}""",
+            )
+        }
+        val message = error.message.orEmpty()
+        listOf(
+            "unknown key 'weather.city'",
+            "weather.latitude must be a number from -90 to 90",
+            "weather.enabled needs weather.latitude and weather.longitude",
+            "weather.units",
+        ).forEach { assertTrue("missing '$it' in: $message", message.contains(it)) }
+        val half = assertThrows(InvalidConfigException::class.java) {
+            LauncherConfig.parse("""{"weather": {"latitude": 10}}""")
+        }
+        assertTrue(half.message.orEmpty().contains("go together"))
     }
 
     @Test

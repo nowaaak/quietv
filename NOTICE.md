@@ -53,5 +53,7 @@ the launcherx-before-setupwraith restore order (issue #3578), the Private DNS no
 |---|---|---|
 | Geist typeface, by Vercel and basement.studio | `launcher/app/src/main/res/font/geist.ttf` | SIL Open Font License 1.1, see `launcher/FONT-LICENSE-OFL.txt` |
 | Material icons (Wi-Fi, LAN, settings, input, AV, live TV, search, dialpad, Bluetooth, image, volume), by Google | `launcher/app/src/main/res/drawable/ic_*.xml` | Apache License 2.0 |
+| Material Symbols weather icons (sun, moon, clouds, rain, snow, fog, storm), by Google | `launcher/app/src/main/res/drawable/ic_weather_*.xml` | Apache License 2.0 |
+| Weather data and town search, by [Open-Meteo](https://open-meteo.com) | requested at runtime when the weather is on | Data under CC BY 4.0 |
 | adb-shell, by Jeff Irion | dependency of `cli/` | Apache License 2.0 |
 | AndroidX RecyclerView and DynamicAnimation, by Google | dependencies of the launcher | Apache License 2.0 |

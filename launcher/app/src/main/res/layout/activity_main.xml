@@ -169,6 +169,17 @@
                         android:format24Hour="@string/date_format"
                         android:textSize="14sp"
                         android:fontFamily="@font/geist" />
+
+                    <TextView
+                        android:id="@+id/weather"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:drawablePadding="5dp"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/geist"
+                        android:fontFeatureSettings="tnum"
+                        android:visibility="gone" />
                 </LinearLayout>
             </LinearLayout>
 

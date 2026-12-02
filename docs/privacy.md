@@ -50,3 +50,15 @@ on the TV. Point the router's DNS at it. The
 [Perflyst lists](https://github.com/Perflyst/PiHoleBlocklist) (`SmartTV.txt`, `AmazonFireTV.txt`,
 `android-tracking.txt`) cover TV telemetry and Fire TV ads. Leave Private DNS on the TV at its
 default, or it bypasses your Pi-hole.
+## Weather
+
+The launcher makes no network requests of its own unless you turn on the companion switch or the
+weather. The weather is off by default. When you turn it on with `quietv weather on <town>`:
+
+- your computer asks `geocoding-api.open-meteo.com` once for the town's position,
+- the TV asks `api.open-meteo.com` for the current weather at that position, rounded to about 1 km,
+  only when Home opens and at most once an hour,
+- Open-Meteo sees the TV's IP address and the rounded position. quietv sends no device id, account or
+  other data. Open-Meteo describes what it keeps in its [terms](https://open-meteo.com/en/terms).
+
+`quietv weather off` stops the requests. The place stays in the config until you remove it.

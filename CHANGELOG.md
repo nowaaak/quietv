@@ -18,6 +18,8 @@ and the project uses [Semantic Versioning](https://semver.org).
 - Any remote key can open an app or a quietv action, not only the number and colour keys. `quietv:quick`
   opens a small panel with Wi-Fi, Bluetooth, picture, sound and the TV settings. `quietv config push`
   warns about keys the TV keeps for itself, such as Settings and Input on many sets.
+- Weather next to the date, off by default. `quietv weather on <town>` sets the place, the launcher asks
+  Open-Meteo at most once an hour when Home opens. Settings, System turns it on and off.
 
 ## [0.12.0] - 2026-12-02
 

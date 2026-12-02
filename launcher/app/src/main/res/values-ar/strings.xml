@@ -73,6 +73,9 @@
     <string name="off">إيقاف</string>
     <string name="settings_system">النظام</string>
     <string name="settings_tv_settings">إعدادات التلفاز</string>
+    <string name="settings_weather">الطقس</string>
+    <string name="settings_weather_place">اختر المكان من جهاز كمبيوتر: quietv weather on Berlin</string>
+    <string name="settings_weather_privacy">يطلب quietv حالة الطقس من Open-Meteo مرة واحدة في الساعة على الأكثر. يرى Open-Meteo عنوان IP للتلفزيون والمكان.</string>
     <string name="settings_about">حول</string>
     <string name="settings_version">quietv %1$s</string>
     <string name="search">بحث</string>
