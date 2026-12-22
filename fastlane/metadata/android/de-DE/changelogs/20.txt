@@ -1,0 +1,1 @@
+Einstellungen, Home-Taste: quietv bis zum nächsten Neustart pausieren. App-Reihen laufen nicht mehr in Uhr und obere Leiste, kleine Icons werden nicht mehr abgeschnitten.

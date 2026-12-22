@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.nowaaak.quietv"
         minSdk = 26
         targetSdk = 34
-        versionCode = 19
-        versionName = "0.13.1"
+        versionCode = 20
+        versionName = "0.14.0"
     }
 
     signingConfigs {
