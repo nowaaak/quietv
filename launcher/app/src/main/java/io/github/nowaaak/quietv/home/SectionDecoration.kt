@@ -27,6 +27,8 @@ class SectionDecoration(
         fontVariationSettings = "'wght' 500"
     }
 
+    private val textAlpha = text.alpha
+
     override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
         val pos = parent.getChildAdapterPosition(view)
         if (pos in 0 until dockSize) {
@@ -48,6 +50,7 @@ class SectionDecoration(
             val card = child.findViewById<View>(R.id.card) ?: continue
             val x = child.left + card.left + 2 * density
             val y = child.top + child.translationY - 10 * density
+            text.alpha = (textAlpha * RowFade.alpha((y - text.textSize) / density)).toInt()
             c.drawText(label, x, y, text)
         }
     }

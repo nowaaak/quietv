@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Fixed
+
+- With several rows of apps, tiles and section titles no longer scroll into the clock and the top buttons.
+- App icons without a banner are no longer cut off or covered by their label with 5 or 6 columns.
+
 ## [0.13.1] - 2026-12-02
 
 ### Changed
