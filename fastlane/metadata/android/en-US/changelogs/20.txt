@@ -1,0 +1,1 @@
+Settings, Home button can pause quietv until the next restart. App rows no longer run into the clock and top buttons, small icons are no longer cut off.
