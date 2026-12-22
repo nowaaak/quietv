@@ -69,6 +69,10 @@
     <string name="settings_hidden">Oculta</string>
     <string name="settings_home_button">Botão inicial</string>
     <string name="settings_home_redirect">Abre o quietv em vez do ecrã inicial original</string>
+    <string name="redirect_pause">Pausar o quietv até ao próximo reinício</string>
+    <string name="redirect_resume">Retomar o quietv</string>
+    <string name="redirect_paused">Em pausa</string>
+    <string name="redirect_pause_hint">Durante a pausa, o botão inicial abre o ecrã inicial original. Para retomar mais cedo, abra o quietv na lista de aplicações e volte aqui.</string>
     <string name="on">Ligado</string>
     <string name="off">Desligado</string>
     <string name="settings_system">Sistema</string>

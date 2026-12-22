@@ -69,6 +69,10 @@
     <string name="settings_hidden">Ukryta</string>
     <string name="settings_home_button">Przycisk Home</string>
     <string name="settings_home_redirect">Otwiera quietv zamiast fabrycznego ekranu głównego</string>
+    <string name="redirect_pause">Wstrzymaj quietv do następnego uruchomienia</string>
+    <string name="redirect_resume">Wznów quietv</string>
+    <string name="redirect_paused">Wstrzymano</string>
+    <string name="redirect_pause_hint">Podczas wstrzymania przycisk Home otwiera fabryczny ekran główny. Aby wznowić wcześniej, otwórz quietv z listy aplikacji i wróć tutaj.</string>
     <string name="on">Wł.</string>
     <string name="off">Wył.</string>
     <string name="settings_system">System</string>

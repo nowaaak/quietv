@@ -69,6 +69,10 @@
     <string name="settings_hidden">Oculta</string>
     <string name="settings_home_button">Botón de inicio</string>
     <string name="settings_home_redirect">Abre quietv en lugar del inicio original</string>
+    <string name="redirect_pause">Pausar quietv hasta el próximo reinicio</string>
+    <string name="redirect_resume">Reanudar quietv</string>
+    <string name="redirect_paused">En pausa</string>
+    <string name="redirect_pause_hint">Durante la pausa, el botón de inicio abre la pantalla de inicio original. Para reanudar antes, abre quietv desde la lista de aplicaciones y vuelve aquí.</string>
     <string name="on">Activado</string>
     <string name="off">Desactivado</string>
     <string name="settings_system">Sistema</string>

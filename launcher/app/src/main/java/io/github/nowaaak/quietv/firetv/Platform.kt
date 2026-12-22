@@ -22,6 +22,9 @@ object Platform {
     fun stockHomePackage(context: Context, config: LauncherConfig): String =
         config.homeRedirect.stockHomePackage.ifBlank { if (isFireOs(context)) AMAZON_HOME else "" }
 
+    fun bootCount(context: Context): Int =
+        Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1)
+
     fun syncHomeEntry(context: Context) {
         setEntry(context, HOME_ENTRY, !isFireOs(context), PackageManager.COMPONENT_ENABLED_STATE_DEFAULT)
     }

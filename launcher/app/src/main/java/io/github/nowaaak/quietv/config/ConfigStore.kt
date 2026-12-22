@@ -51,6 +51,12 @@ class ConfigStore(context: Context) {
             prefs.edit().putInt(KEY_STARTUP_BOOT, value).apply()
         }
 
+    var pausedBoot: Int
+        get() = prefs.getInt(KEY_PAUSED_BOOT, -1)
+        set(value) {
+            prefs.edit().putInt(KEY_PAUSED_BOOT, value).apply()
+        }
+
     var redirectWanted: Boolean
         get() = prefs.getBoolean(KEY_REDIRECT_WANTED, false)
         set(value) {
@@ -72,6 +78,7 @@ class ConfigStore(context: Context) {
         const val KEY_LEGACY_ORDER = "order"
         const val KEY_LAST_INPUT = "lastInput"
         const val KEY_STARTUP_BOOT = "startupBoot"
+        const val KEY_PAUSED_BOOT = "pausedBoot"
         const val KEY_REDIRECT_WANTED = "redirectWanted"
     }
 }

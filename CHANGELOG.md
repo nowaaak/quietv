@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Added
+
+- Settings, Home button can pause quietv until the next restart. Home then opens the stock home screen.
+  Resume earlier in the same place.
+
 ### Fixed
 
 - With several rows of apps, tiles and section titles no longer scroll into the clock and the top buttons.

@@ -69,6 +69,10 @@
     <string name="settings_hidden">Скрыто</string>
     <string name="settings_home_button">Кнопка «Домой»</string>
     <string name="settings_home_redirect">Открывает quietv вместо стандартного главного экрана</string>
+    <string name="redirect_pause">Приостановить quietv до следующей перезагрузки</string>
+    <string name="redirect_resume">Возобновить quietv</string>
+    <string name="redirect_paused">Приостановлено</string>
+    <string name="redirect_pause_hint">Во время паузы кнопка «Домой» открывает стандартный главный экран. Чтобы возобновить раньше, откройте quietv из списка приложений и вернитесь сюда.</string>
     <string name="on">Вкл.</string>
     <string name="off">Выкл.</string>
     <string name="settings_system">Система</string>

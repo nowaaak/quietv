@@ -40,6 +40,11 @@ quietv redirect status
 
 `quietv firetv` is the old name of the same command and still works.
 
+To get Amazon's home back for a while, use Settings, Home button, Pause quietv until the next restart. The
+service stays on but ignores Amazon's home until the stick restarts. To resume earlier, open quietv from
+Amazon's app list and choose Resume quietv in the same place. `quietv redirect status` still reports `on`
+during a pause.
+
 `off` removes only quietv's service. On the TV, Settings in quietv shows whether the redirect is on.
 
 ## What still works

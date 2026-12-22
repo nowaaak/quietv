@@ -25,6 +25,7 @@ import io.github.nowaaak.quietv.config.WallpaperConfig
 import io.github.nowaaak.quietv.config.WeatherConfig
 import io.github.nowaaak.quietv.firetv.HomeRedirectService
 import io.github.nowaaak.quietv.firetv.Platform
+import io.github.nowaaak.quietv.firetv.RedirectPause
 import io.github.nowaaak.quietv.home.AppCatalog
 import io.github.nowaaak.quietv.home.AppLauncher
 import io.github.nowaaak.quietv.home.Shortcuts
@@ -297,9 +298,25 @@ class SettingsActivity : Activity() {
 
     private fun homeButton() {
         val on = Platform.redirectServiceEnabled(this)
-        row(getString(R.string.settings_home_redirect), getString(if (on) R.string.on else R.string.off)) {
+        val paused = on && RedirectPause.active(this)
+        val state = when {
+            paused -> R.string.redirect_paused
+            on -> R.string.on
+            else -> R.string.off
+        }
+        row(getString(R.string.settings_home_redirect), getString(state)) {
             AppLauncher.start(this, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
+        if (!on) return
+        if (paused) {
+            row(getString(R.string.redirect_resume), null) { RedirectPause.resume(this) }
+        } else {
+            row(getString(R.string.redirect_pause), null) {
+                RedirectPause.pause(this)
+                AppLauncher.openStockHome(this, Platform.stockHomePackage(this, store.load()))
+            }
+        }
+        hint(getString(R.string.redirect_pause_hint))
     }
 
     private fun system(config: LauncherConfig) {
@@ -346,7 +363,7 @@ class SettingsActivity : Activity() {
             setTextColor(palette.textMuted)
             textSize = HINT_SP
             typeface = resources.getFont(R.font.geist)
-            setPadding(padding, 0, padding, padding)
+            setPadding(padding, padding / 2, padding, padding)
         }
         rows.addView(view, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         group = null
