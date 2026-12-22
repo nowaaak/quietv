@@ -44,6 +44,7 @@ import io.github.nowaaak.quietv.home.FocusRing
 import io.github.nowaaak.quietv.home.GridNavigator
 import io.github.nowaaak.quietv.home.SectionDecoration
 import io.github.nowaaak.quietv.home.QuickPanel
+import io.github.nowaaak.quietv.home.RowFade
 import io.github.nowaaak.quietv.home.Shortcuts
 import io.github.nowaaak.quietv.home.TileAdapter
 import io.github.nowaaak.quietv.inputs.InputsMenu
@@ -154,6 +155,7 @@ class MainActivity : Activity(), TileAdapter.Listener {
         grid.layoutManager = object : GridLayoutManager(this, columns) {
             override fun onLayoutCompleted(state: RecyclerView.State) {
                 super.onLayoutCompleted(state)
+                fadeRows()
                 val action = afterLayout ?: return
                 afterLayout = null
                 grid.post(action)
@@ -182,6 +184,7 @@ class MainActivity : Activity(), TileAdapter.Listener {
         }
         grid.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
+                fadeRows()
                 if (!ringShown) return
                 ringTargetY -= dy
                 if (springY.isRunning) springY.animateToFinalPosition(ringTargetY) else ring.translationY = ringTargetY
@@ -623,6 +626,13 @@ class MainActivity : Activity(), TileAdapter.Listener {
                 val id = if (startup.input == StartupConfig.LAST_INPUT) store.lastInput else startup.input
                 if (id.isNotEmpty()) InputsMenu.openInput(this, id, config.liveTvPackage)
             }
+        }
+    }
+
+    private fun fadeRows() {
+        for (i in 0 until grid.childCount) {
+            val row = grid.getChildAt(i)
+            row.alpha = RowFade.alpha((row.top + row.paddingTop) / density)
         }
     }
 

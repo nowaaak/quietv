@@ -3,6 +3,7 @@ package io.github.nowaaak.quietv.home
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.graphics.Outline
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
@@ -123,6 +124,15 @@ class TileAdapter(
                 width = tileWidth
                 topMargin = tileHeight + (NAME_GAP_DP * density).toInt()
             }
+            val iconSpace = tileHeight - ICON_LABEL_DP * density
+            val iconSize = (iconSpace - 2 * ICON_MARGIN_DP * density).coerceIn(MIN_ICON_DP * density, MAX_ICON_DP * density)
+            icon.layoutParams = (icon.layoutParams as FrameLayout.LayoutParams).apply {
+                width = iconSize.toInt()
+                height = iconSize.toInt()
+                gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+                topMargin = ((iconSpace - iconSize) / 2).toInt().coerceAtLeast(0)
+                bottomMargin = 0
+            }
             card.outlineProvider = object : ViewOutlineProvider() {
                 override fun getOutline(view: View, outline: Outline) {
                     outline.setRoundRect(0, 0, view.width, view.height, cornerRadius)
@@ -188,5 +198,9 @@ class TileAdapter(
         const val NAME_GAP_DP = 9f
         const val NAME_HEIGHT_DP = 22f
         const val VERTICAL_PADDING_DP = 8f
+        private const val ICON_LABEL_DP = 26f
+        private const val ICON_MARGIN_DP = 5f
+        private const val MIN_ICON_DP = 16f
+        private const val MAX_ICON_DP = 48f
     }
 }
