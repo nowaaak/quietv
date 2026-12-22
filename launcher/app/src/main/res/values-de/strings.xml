@@ -72,6 +72,10 @@
     <string name="settings_hidden">Ausgeblendet</string>
     <string name="settings_home_button">Home-Taste</string>
     <string name="settings_home_redirect">Öffnet quietv statt des Standard-Startbildschirms</string>
+    <string name="redirect_pause">quietv bis zum nächsten Neustart pausieren</string>
+    <string name="redirect_resume">quietv fortsetzen</string>
+    <string name="redirect_paused">Pausiert</string>
+    <string name="redirect_pause_hint">Während der Pause öffnet Home den Standard-Startbildschirm. Zum vorzeitigen Fortsetzen quietv aus der App-Liste öffnen und hierher zurückkehren.</string>
     <string name="on">An</string>
     <string name="off">Aus</string>
     <string name="settings_system">System</string>

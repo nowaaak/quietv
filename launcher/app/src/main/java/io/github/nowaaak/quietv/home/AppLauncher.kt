@@ -14,10 +14,7 @@ object AppLauncher {
     fun launch(context: Context, entry: AppEntry) {
         val intent = if (entry.isStockHome) {
             HomeRedirectService.allowStockHome()
-            Intent(Intent.ACTION_MAIN)
-                .addCategory(Intent.CATEGORY_HOME)
-                .setPackage(entry.pkg)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            stockHomeIntent(entry.pkg)
         } else {
             Intent(Intent.ACTION_MAIN)
                 .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
@@ -26,6 +23,13 @@ object AppLauncher {
         }
         start(context, intent, context.getString(R.string.cant_open, entry.label))
     }
+
+    fun openStockHome(context: Context, pkg: String) = start(context, stockHomeIntent(pkg))
+
+    private fun stockHomeIntent(pkg: String): Intent = Intent(Intent.ACTION_MAIN)
+        .addCategory(Intent.CATEGORY_HOME)
+        .setPackage(pkg)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     fun openDetails(context: Context, pkg: String) {
         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg"))

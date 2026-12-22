@@ -69,6 +69,10 @@
     <string name="settings_hidden">Verborgen</string>
     <string name="settings_home_button">Home-knop</string>
     <string name="settings_home_redirect">Opent quietv in plaats van het standaard startscherm</string>
+    <string name="redirect_pause">quietv pauzeren tot de volgende herstart</string>
+    <string name="redirect_resume">quietv hervatten</string>
+    <string name="redirect_paused">Gepauzeerd</string>
+    <string name="redirect_pause_hint">Tijdens de pauze opent Home het standaard startscherm. Open quietv vanuit de app-lijst en kom hier terug om eerder te hervatten.</string>
     <string name="on">Aan</string>
     <string name="off">Uit</string>
     <string name="settings_system">Systeem</string>

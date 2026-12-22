@@ -78,6 +78,10 @@
     <string name="settings_hidden">Hidden</string>
     <string name="settings_home_button">Home button</string>
     <string name="settings_home_redirect">Opens quietv instead of the stock home</string>
+    <string name="redirect_pause">Pause quietv until the next restart</string>
+    <string name="redirect_resume">Resume quietv</string>
+    <string name="redirect_paused">Paused</string>
+    <string name="redirect_pause_hint">While paused, Home opens the stock home screen. To resume earlier, open quietv from the app list and come back here.</string>
     <string name="on">On</string>
     <string name="off">Off</string>
     <string name="settings_system">System</string>

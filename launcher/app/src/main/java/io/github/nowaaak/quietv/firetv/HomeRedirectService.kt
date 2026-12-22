@@ -63,7 +63,7 @@ class HomeRedirectService : AccessibilityService(), SharedPreferences.OnSharedPr
         val config = store?.load() ?: return
         stockHome = Platform.stockHomePackage(this, config)
         classHint = config.homeRedirect.classHint
-        redirect = config.homeRedirect.enabled
+        redirect = config.homeRedirect.enabled && !RedirectPause.active(this)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
@@ -110,6 +110,7 @@ class HomeRedirectService : AccessibilityService(), SharedPreferences.OnSharedPr
     }
 
     private fun redirectToLauncher() {
+        if (!redirect) return
         recheck.redirected(SystemClock.uptimeMillis())
         startLauncher()
         handler.removeCallbacks(recheckRedirect)

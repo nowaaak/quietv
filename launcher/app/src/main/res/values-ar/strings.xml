@@ -69,6 +69,10 @@
     <string name="settings_hidden">مخفي</string>
     <string name="settings_home_button">زر الصفحة الرئيسية</string>
     <string name="settings_home_redirect">يفتح quietv بدلاً من الشاشة الرئيسية الأصلية</string>
+    <string name="redirect_pause">إيقاف quietv مؤقتًا حتى إعادة التشغيل التالية</string>
+    <string name="redirect_resume">استئناف quietv</string>
+    <string name="redirect_paused">متوقف مؤقتًا</string>
+    <string name="redirect_pause_hint">أثناء الإيقاف المؤقت يفتح زر الصفحة الرئيسية الشاشة الرئيسية الأصلية. للاستئناف قبل ذلك، افتح quietv من قائمة التطبيقات وعُد إلى هنا.</string>
     <string name="on">تشغيل</string>
     <string name="off">إيقاف</string>
     <string name="settings_system">النظام</string>

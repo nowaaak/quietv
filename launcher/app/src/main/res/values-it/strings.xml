@@ -69,6 +69,10 @@
     <string name="settings_hidden">Nascosta</string>
     <string name="settings_home_button">Tasto Home</string>
     <string name="settings_home_redirect">Apre quietv al posto della Home originale</string>
+    <string name="redirect_pause">Sospendi quietv fino al prossimo riavvio</string>
+    <string name="redirect_resume">Riattiva quietv</string>
+    <string name="redirect_paused">In pausa</string>
+    <string name="redirect_pause_hint">Durante la pausa il tasto Home apre la Home originale. Per riattivarlo prima, apri quietv dall\'elenco delle app e torna qui.</string>
     <string name="on">Attivo</string>
     <string name="off">Disattivo</string>
     <string name="settings_system">Sistema</string>

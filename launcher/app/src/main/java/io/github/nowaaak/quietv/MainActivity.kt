@@ -615,7 +615,7 @@ class MainActivity : Activity(), TileAdapter.Listener {
     }
 
     private fun runStartup() {
-        val boot = Settings.Global.getInt(contentResolver, Settings.Global.BOOT_COUNT, -1)
+        val boot = Platform.bootCount(this)
         if (boot < 0 || boot == store.startupBoot) return
         store.startupBoot = boot
         if (SystemClock.elapsedRealtime() > STARTUP_WINDOW_MS) return
